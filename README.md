@@ -19,7 +19,7 @@ No VS Code or plugins required.
 
 <br />
 
-<img src="docs/assets/interface-en-pico.png" width="900" alt="Pico Coder main window: project tree, code editor and Pico_Smart_Monitor example" />
+<img src="docs/assets/interface-en-pico.png?v=no-lang-switch-1" width="900" alt="Pico Coder main window: project tree, code editor and Pico_Smart_Monitor example" />
 
 </div>
 
@@ -56,8 +56,8 @@ Want to try another sample?
 
 <table>
   <tr>
-    <td align="center"><img src="docs/assets/serial-en-pico.png" alt="Serial Monitor" /><br /><b>Serial Monitor</b></td>
-    <td align="center"><img src="docs/assets/plotter-en-pico.png" alt="Plotter" /><br /><b>Real-time Plotter</b></td>
+    <td align="center"><img src="docs/assets/serial-en-pico.png?v=no-lang-switch-1" alt="Serial Monitor" /><br /><b>Serial Monitor</b></td>
+    <td align="center"><img src="docs/assets/plotter-en-pico.png?v=no-lang-switch-1" alt="Plotter" /><br /><b>Real-time Plotter</b></td>
   </tr>
 </table>
 
