@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "public_report": true,
+  "audit_purpose": "first-party-malicious-behavior",
+  "application": "Pico Coder",
+  "version": "1.1.0",
+  "provider": "DeepSeek API",
+  "model": "deepseek-chat",
+  "status": "completed",
+  "audit_session_utc": "2026-12-19T12:38:10Z",
+  "scan_utc": "2026-12-19T12:39:54.745Z",
+  "release_tag": "v1.1.0",
+  "exe_sha256": "c0d81e619d7deb30e58551a42ccffe732566e28777187cb62e7c2436a8d54b9f",
+  "zip_sha256": "d8cc606d886540800bffc7b305b2fc27e4888f366447d7d60095a8e0d6a2c606",
+  "scope": "quick",
+  "coverage_status": "all-runtime-javascript-reviewed",
+  "coverage_method": "all-runtime-javascript-files",
+  "coverage": {
+    "source_files": 47,
+    "reviewed_files": 47,
+    "reviewed_chunks": 32,
+    "planned_chunks": 32
+  },
+  "review": {
+    "screened_out_candidates": 0,
+    "second_pass_completed": 0,
+    "second_pass_planned": 0,
+    "second_pass_limited": false,
+    "confirmed": 0,
+    "false_positive": 0,
+    "needs_review": 0
+  },
+  "findings": [],
+  "threat_assessment": [
+    {
+      "id": "data_theft",
+      "finding_count": 0,
+      "confirmed": 0,
+      "false_positive": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "malware_installation",
+      "finding_count": 0,
+      "confirmed": 0,
+      "false_positive": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "spying",
+      "finding_count": 0,
+      "confirmed": 0,
+      "false_positive": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "rat",
+      "finding_count": 0,
+      "confirmed": 0,
+      "false_positive": 0,
+      "needs_review": 0
+    },
+    {
+      "id": "destructive_actions",
+      "finding_count": 0,
+      "confirmed": 0,
+      "false_positive": 0,
+      "needs_review": 0
+    }
+  ],
+  "signature": {
+    "algorithm": "Ed25519 of SHA-256(JSON bytes)",
+    "available": true,
+    "public_key_sha256": "1adad2a5dff6a1a5ac960cff2dd4dba03c439963b96d756d856324df35991488"
+  },
+  "signature_file": "deepseek-latest.json.sig",
+  "disclaimer": "All selected first-party runtime JavaScript source files were reviewed in full. This is static AI analysis, not proof of safe executable behavior or a malware-free binary."
+}
