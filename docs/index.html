@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html class="feed-page" lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Pico Coder — среда разработки RP2040/RP2350 для Windows</title>
+<meta content="Pico Coder — портативная среда разработки для Raspberry Pi Pico, Pico W, Pico 2 и плат RP2040/RP2350. Проекты C++, сборка UF2, BOOTSEL и монитор порта." name="description"/>
+<meta content="index,follow,max-image-preview:large" name="robots"/>
+<meta content="#080d16" name="theme-color"/>
+<link href="https://raamvz.github.io/Pico-Coder/" rel="canonical"/>
+<link href="https://raamvz.github.io/Pico-Coder/ru.html" hreflang="ru" rel="alternate"/>
+<link href="https://raamvz.github.io/Pico-Coder/en.html" hreflang="en" rel="alternate"/>
+<link href="https://raamvz.github.io/Pico-Coder/" hreflang="x-default" rel="alternate"/>
+<meta content="website" property="og:type">
+<meta content="Pico Coder" property="og:site_name"/>
+<meta content="ru_RU" property="og:locale"/>
+<meta content="en_US" property="og:locale:alternate"/>
+<meta content="Pico Coder — среда разработки RP2040/RP2350 для Windows" property="og:title"/>
+<meta content="Pico Coder — портативная среда разработки для Raspberry Pi Pico, Pico W, Pico 2 и плат RP2040/RP2350. Проекты C++, сборка UF2, BOOTSEL и монитор порта." property="og:description"/>
+<meta content="https://raamvz.github.io/Pico-Coder/" property="og:url"/>
+<meta content="https://raamvz.github.io/Pico-Coder/assets/social-preview.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Pico Coder — standalone RP2040/RP2350 IDE for Windows" property="og:image:alt">
+<meta content="summary_large_image" name="twitter:card">
+<meta content="Pico Coder — среда разработки RP2040/RP2350 для Windows" name="twitter:title"/>
+<meta content="Pico Coder — портативная среда разработки для Raspberry Pi Pico, Pico W, Pico 2 и плат RP2040/RP2350. Проекты C++, сборка UF2, BOOTSEL и монитор порта." name="twitter:description"/>
+<meta content="https://raamvz.github.io/Pico-Coder/assets/social-preview.png" name="twitter:image"/>
+<link href="assets/favicon.png" rel="icon" type="image/png"/>
+<link href="assets/picocoder-icon.png" rel="apple-touch-icon"/>
+<link href="style.css?v=brand-partners-5" rel="stylesheet"/>
+<script defer="" src="site-config.js?v=1.1.13-cachefix"></script>
+<script defer="" src="app.js"></script>
+<script defer="" src="slide-navigation.js?v=113-adaptive-slides"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Pico Coder", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows", "url": "https://raamvz.github.io/Pico-Coder/ru.html", "image": "https://raamvz.github.io/Pico-Coder/assets/social-preview.png", "description": "Pico Coder — портативная среда разработки для Raspberry Pi Pico, Pico W, Pico 2 и плат RP2040/RP2350. Проекты C++, сборка UF2, BOOTSEL и монитор порта.", "featureList": ["MicroPython", "Редактор C++ и импорт Arduino/PlatformIO", "Сборка UF2 для RP2040 и RP2350", "Загрузка через BOOTSEL", "Монитор порта и плоттер", "Локальные библиотеки проекта"], "softwareHelp": "https://github.com/RAAMVZ/Pico-Coder/releases", "isAccessibleForFree": true, "downloadUrl": "https://github.com/RAAMVZ/Pico-Coder/releases/latest", "inLanguage": "ru", "sameAs": ["https://github.com/RAAMVZ/Pico-Coder"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Нужна ли Arduino IDE?", "acceptedAnswer": {"@type": "Answer", "text": "Нет. После установки ядра Arduino-Pico и инструментов Pico Coder собирает проекты собственным движком."}}, {"@type": "Question", "name": "Какие платы поддерживаются?", "acceptedAnswer": {"@type": "Answer", "text": "Pico, Pico W, Pico 2, Pico 2 W и совместимые RP2040/RP2350, доступные в установленном ядре."}}, {"@type": "Question", "name": "Как загрузить прошивку?", "acceptedAnswer": {"@type": "Answer", "text": "Соберите UF2 и подключите плату в режиме BOOTSEL. При поддержке платы возможен переход в BOOTSEL через последовательный порт."}}, {"@type": "Question", "name": "Можно ли прошить отдельный LittleFS?", "acceptedAnswer": {"@type": "Answer", "text": "Есть экспериментальный режим через mklittlefs и picotool. Нужны собранная прошивка с правильной схемой и подключение BOOTSEL; тестирование на плате ещё не подтверждено."}}, {"@type": "Question", "name": "Какой основной формат исходников?", "acceptedAnswer": {"@type": "Answer", "text": ".cpp; импорт .ino оставлен для совместимости."}}]}</script>
+
+<script defer="" src="github-attestation-badge.js"></script>
+</meta></meta></meta><script defer src="antivirus-badge.js"></script>
+<script>
+(() => {
+    const language = navigator.languages?.[0] || navigator.language;
+    if (language && !/^ru(?:-|$)/i.test(language)) {
+        window.location.replace('en.html' + window.location.search + window.location.hash);
+    }
+})();
+</script>
+</head>
+<body id="top">
+<div aria-hidden="true" class="ambient ambient-a"></div><div aria-hidden="true" class="ambient ambient-b"></div>
+<header class="site-header">
+<div class="container header-inner">
+<a aria-label="ESP32 Coder" class="brand-partner" href="https://raamvz.github.io/ESP32-Coder/" target="_blank" rel="noopener noreferrer"><img alt="ESP32 Coder" decoding="async" height="538" src="assets/esp32coder-logo.png" width="1881"/></a>
+<a aria-label="Pico Coder" aria-current="page" class="brand is-current" href="ru.html">
+<img alt="Pico Coder" class="brand-logo-full" decoding="async" height="544" src="assets/picocoder-logo.png?v=117-black" width="2048"/>
+</a>
+<a aria-label="AVR Coder" class="brand-partner" href="https://raamvz.github.io/AVR-Coder/" target="_blank" rel="noopener noreferrer"><img alt="AVR Coder" decoding="async" height="538" src="assets/avrcoder-logo.png" width="1641"/></a>
+<nav aria-label="Навигация" class="main-nav">
+<a href="#features">Преимущества</a><a href="#libraries">Библиотеки</a><a href="#flashing">Прошивка</a><a href="#workflow">Процесс</a><a href="docs-ru.html">Документы</a><a href="#faq">FAQ</a><a href="en.html" lang="en" hreflang="en" aria-label="English">EN</a>
+</nav>
+<a class="nav-download" href="https://github.com/RAAMVZ/Pico-Coder">GitHub <span aria-hidden="true">↗</span></a>
+</div>
+</header>
+<main>
+<div class="feed-stage feed-hero-stage" id="overview">
+<section aria-labelledby="hero-heading" class="hero container">
+<div class="hero-copy">
+<h1 id="hero-heading"><span><em>Одна среда</em></span></h1>
+<p class="hero-intro"><strong>Pico Coder — бесплатная портативная IDE для Arduino C++ и MicroPython на RP2040 и RP2350.</strong> Собирайте и прошивайте UF2, запускайте скрипты на плате и просматривайте вывод в мониторе порта.</p>
+<div aria-label="Для пользователей Arduino IDE и PlatformIO" class="audience-grid"><div class="audience-card"><span class="audience-label">ARDUINO IDE</span><strong>Просто начать</strong><span>Импорт скетчей и библиотек</span></div><div class="audience-card"><span class="audience-label">PLATFORMIO</span><strong>Удобно продолжать</strong><span>Проекты, зависимости и сборка с кэшем</span></div></div>
+<div class="hero-actions"><a class="btn btn-primary" href="https://github.com/RAAMVZ/Pico-Coder/releases/latest" id="hero-download"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4"></path></svg>Скачать для Windows</a><a class="btn btn-subtle" href="#features">Посмотреть возможности <span aria-hidden="true">↗</span></a></div>
+<p class="hero-live-release">Последняя версия GitHub: <a aria-label="Последняя версия GitHub" data-latest-version="" href="https://github.com/RAAMVZ/Pico-Coder/releases/latest">проверяем…</a></p>
+<div aria-label="Аудит безопасности кода OpenAI Codex CLI" class="hero-security-panel">
+<div class="hero-security-heading"><svg aria-hidden="true" class="trust-title-icon" fill="none" height="29" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.0" viewbox="0 0 24 24" width="29"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path><path d="m9 12 2 2 4-4"></path></svg><a class="hero-security-title" href="./audit-ru.html" title="Reports will be available after a Pico Coder release has been audited.">Проверки Pico Coder: после релиза</a></div>
+<div class="hero-security-badges">
+<a class="hero-antivirus-badge trust-badge" href="./security-ru.html" data-antivirus-badge="ru" aria-label="Открыть отчёт Microsoft Defender для EXE и ZIP" target="_blank" rel="noopener noreferrer"><img class="trust-brand-icon" src="./assets/antivirus-logos.svg" width="83" height="31" style="flex:0 0 83px;max-width:83px" alt="" title="Microsoft Defender"><span class="trust-badge-text">Антивирусный отчёт</span><svg class="trust-check" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.7"/><path d="m4.7 8.2 2.2 2.1 4.5-4.7"/></svg></a>
+<a aria-label="Открыть результаты аттестации GitHub Sigstore" class="hero-github-attestation-badge trust-badge" data-github-attestation-badge="ru" href="./sigstore-ru.html" rel="noopener noreferrer" target="_blank" title="Reports will be available after a Pico Coder release has been audited."><svg aria-hidden="true" class="trust-brand-icon trust-brand-icon-gh" fill="currentColor" height="29" viewbox="0 0 24 24" width="29"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.64c.55.1.76-.24.76-.54v-2.06c-3.09.68-3.74-1.31-3.74-1.31-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15 1 .7 2.61.49 3.25.37.1-.72.39-1.21.71-1.49-2.47-.28-5.08-1.23-5.08-5.49 0-1.21.43-2.2 1.15-2.98-.12-.28-.5-1.41.11-2.94 0 0 .94-.3 3.05 1.14A10.7 10.7 0 0 1 12 6.72c.95 0 1.9.13 2.79.37 2.11-1.44 3.04-1.14 3.04-1.14.61 1.53.23 2.66.12 2.94.71.78 1.14 1.77 1.14 2.98 0 4.27-2.61 5.2-5.1 5.48.4.35.76 1.03.76 2.08V22c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"></path></svg><span class="trust-badge-text">Проверки Pico Coder: после релиза</span><svg aria-hidden="true" class="trust-check" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" viewbox="0 0 16 16" width="15"><circle cx="8" cy="8" r="6.7"></circle><path d="m4.7 8.2 2.2 2.1 4.5-4.7"></path></svg></a>
+</div>
+</div>
+<p class="hero-download-note"><strong>Рекомендуем ZIP</strong> с папкой <code>Pico Coder</code> внутри. Отдельный EXE в релизе — для автообновления.</p>
+</div>
+<div aria-label="Демонстрация интерфейса Pico Coder с проектом Pico_Smart_Monitor" class="hero-art hero-screenshot">
+<div aria-hidden="true" class="art-grid"></div>
+<div class="screenshot-carousel" data-carousel="">
+<button aria-label="Предыдущий скриншот" class="carousel-arrow prev" type="button"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="22"><path d="M15 18 9 12l6-6"></path></svg></button>
+<div class="carousel-track">
+<figure class="screenshot-figure carousel-slide is-active">
+<a aria-label="Открыть скриншот в полном размере" class="interface-shot" href="assets/interface-ru-pico.png?v=pico-smart-monitor-1" rel="noopener" target="_blank" title="Открыть скриншот в полном размере">
+<img alt="Редактор Pico Coder с проектом Pico_Smart_Monitor" decoding="async" fetchpriority="high" height="825" src="assets/interface-ru-pico.png?v=pico-smart-monitor-1" width="1538"/>
+<span aria-hidden="true" class="screenshot-zoom">↗</span>
+</a>
+</figure>
+<figure class="screenshot-figure carousel-slide">
+<a aria-label="Открыть скриншот монитора порта" class="interface-shot" href="assets/serial-ru-pico.png?v=pico-smart-monitor-1" rel="noopener" target="_blank" title="Открыть скриншот монитора порта">
+<img alt="Монитор порта Pico Coder: вывод ADC проекта Pico_Smart_Monitor" decoding="async" height="825" src="assets/serial-ru-pico.png?v=pico-smart-monitor-1" width="1538"/>
+<span aria-hidden="true" class="screenshot-zoom">↗</span>
+</a>
+</figure>
+<figure class="screenshot-figure carousel-slide">
+<a aria-label="Открыть скриншот плоттера" class="interface-shot" href="assets/plotter-ru-pico.png?v=pico-smart-monitor-1" rel="noopener" target="_blank" title="Открыть скриншот плоттера">
+<img alt="Плоттер Pico Coder: графики ADC и Avg проекта Pico_Smart_Monitor" decoding="async" height="825" src="assets/plotter-ru-pico.png?v=pico-smart-monitor-1" width="1538"/>
+<span aria-hidden="true" class="screenshot-zoom">↗</span>
+</a>
+</figure>
+</div>
+<button aria-label="Следующий скриншот" class="carousel-arrow next" type="button"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="22"><path d="m9 18 6-6-6-6"></path></svg></button>
+<div aria-label="Выбор скриншота" class="carousel-dots">
+<button aria-label="Слайд 1" class="carousel-dot is-active" type="button"></button>
+<button aria-label="Слайд 2" class="carousel-dot" type="button"></button>
+<button aria-label="Слайд 3" class="carousel-dot" type="button"></button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<section aria-labelledby="benefits-title" class="section container benefits-section feed-stage" id="features">
+<div class="section-head"><div class="eyebrow">ГЛАВНЫЕ ПРЕИМУЩЕСТВА</div><h2 id="benefits-title">Простой старт. <em>Серьёзные возможности.</em></h2><p>Разработка под семейства RP2040 и RP2350 без лишних инструментов.</p></div>
+<div class="benefits-grid">
+<article class="benefit-card"><span class="benefit-index">01 / OFFLINE</span><span aria-hidden="true" class="benefit-symbol">◎</span><h3>Работа после установки оффлайн</h3><p>После первоначальной установки ядра, инструментов и библиотек компиляция и прошивка UF2 доступны без интернета.</p></article>
+<article class="benefit-card"><span class="benefit-index">02 / ALL IN ONE</span><span aria-hidden="true" class="benefit-symbol">▣</span><h3>Всё в одном приложении</h3><p>Arduino C++, UF2, монитор порта, плоттер и <a href="docs-ru.html#micropython">MicroPython</a>.</p></article>
+<article class="benefit-card benefit-turbo"><span class="benefit-index">03 / TURBO BUILD</span><span aria-hidden="true" class="benefit-symbol">ϟ</span><h3>Инкрементальная сборка</h3><p>Собственный Pico Build Engine поддерживает кэширование и параллельную компиляцию.</p></article>
+<article class="benefit-card"><span class="benefit-index">04 / SMART SCAN</span><span aria-hidden="true" class="benefit-symbol">◇</span><h3>Анализ зависимостей</h3><p>Анализирует исходники и подключаемые библиотеки проекта.</p></article>
+<article class="benefit-card"><span class="benefit-index">05 / BOARDS</span><span aria-hidden="true" class="benefit-symbol">⬡</span><h3>Платы RP2040 и RP2350</h3><p>Raspberry Pi Pico, Pico W, Pico 2, Pico 2 W и совместимые платы, поддерживаемые ядром.</p></article>
+<article class="benefit-card"><span class="benefit-index">06 / IMPORT</span><span aria-hidden="true" class="benefit-symbol">⇣</span><h3>Импорт Arduino и PlatformIO</h3><p>Импорт исходников .ino/.cpp и локальных библиотек проекта.</p></article>
+<article class="benefit-card benefit-card-updates"><span class="benefit-index">07 / БЕЗ НАЗОЙЛИВОСТИ</span><div class="benefit-update-copy"><h3>Без назойливости</h3><p>Доступность обновления видна в интерфейсе. Вы сами решаете, когда обновить программу, ядро и инструменты.</p></div><span aria-hidden="true" class="benefit-symbol">◌</span></article>
+</div>
+</section>
+<section aria-labelledby="libraries-title" class="section container libraries-section feed-stage" id="libraries">
+<div class="section-head"><div class="eyebrow">МЕНЕДЖЕР БИБЛИОТЕК</div><h2 id="libraries-title">Библиотеки и зависимости. <em>Под полным контролем.</em></h2><p>Управление библиотеками Arduino-Pico в папке libs каждого проекта.</p></div>
+<div class="libraries-layout">
+<div class="libraries-spotlight">
+<div class="spotlight-top"><span class="spotlight-mark">📚</span><span class="spotlight-kicker">GITHUB + TREMA</span></div>
+<h3>Поиск библиотек через <em>GitHub + Trema</em></h3>
+<p>Ищи библиотеки на GitHub и через зеркало Trema. Устанавливай прямо в Coder.</p>
+<div class="spotlight-chips"><span>Поиск</span><span>Установка</span><span>Обновление</span></div>
+<div aria-hidden="true" class="spotlight-decoration">#include &lt;Arduino.h&gt;<br/>#include &lt;WiFi.h&gt;<br/>#include &lt;ArduinoJson.h&gt;</div>
+</div>
+<div class="library-list">
+<article class="library-line"><span aria-hidden="true" class="library-check">✓</span><div><h3>Поиск, установка и обновление</h3><p>Управление библиотеками без ручного копирования.</p></div></article>
+<article class="library-line"><span aria-hidden="true" class="library-check">✓</span><div><h3>Импорт из Arduino IDE</h3><p>Импорт из общей папки Arduino IDE.</p></div></article>
+<article class="library-line"><span aria-hidden="true" class="library-check">✓</span><div><h3>Автоматический анализ зависимостей</h3><p>Определяет нужные проекту библиотеки.</p></div></article>
+<article class="library-line"><span aria-hidden="true" class="library-check">✓</span><div><h3>Интеллектуальная очистка</h3><p>Удаляет неиспользуемые библиотеки после проверки или сборки.</p></div></article>
+<article class="library-line"><span aria-hidden="true" class="library-check">✓</span><div><h3>Библиотеки отдельно для каждого проекта</h3><p>Отдельный набор библиотек для каждого проекта.</p></div></article>
+</div>
+</div>
+</section>
+<section class="section container flash-section feed-stage" id="flashing">
+<div class="section-head flash-head"><div class="eyebrow">FLASH TOOLKIT</div><h2>Прошивка Pico: UF2 и BOOTSEL</h2><p>Собери UF2 для выбранного семейства и запиши его на плату в режиме загрузчика.</p></div>
+<div class="flash-panel">
+<div aria-hidden="true" class="flash-panel-lines"></div>
+<div class="flash-cards"><article class="flash-card"><div class="file-emblem"><svg aria-hidden="true" fill="none" height="54" viewbox="0 0 48 54" width="48"><path d="M7 3h22l12 12v35H7z" stroke="currentColor" stroke-width="1.5"></path><path d="M29 3v13h12" stroke="currentColor" stroke-width="1.5"></path></svg><span>.UF2</span></div><div><span class="flash-number">01 — FIRMWARE</span><h3>Готовый UF2</h3><p>Собери .cpp в UF2 или выбери совместимый готовый файл прошивки.</p></div></article>
+<div aria-hidden="true" class="flash-divider"><span>+</span></div>
+<article class="flash-card"><div class="file-emblem blue-file"><svg aria-hidden="true" fill="none" height="54" viewbox="0 0 48 54" width="48"><path d="M7 3h22l12 12v35H7z" stroke="currentColor" stroke-width="1.5"></path><path d="M29 3v13h12" stroke="currentColor" stroke-width="1.5"></path></svg><span>USB</span></div><div><span class="flash-number">02 — BOOTLOADER</span><h3>Режим BOOTSEL</h3><p>Удерживай BOOTSEL при подключении USB и запиши файл на появившийся накопитель.</p></div></article></div>
+<div class="flash-bottom"><span>ⓘ UF2 должен соответствовать RP2040 либо RP2350. Отдельная запись LittleFS доступна в экспериментальном режиме после выбора flash/FS и пересборки прошивки.</span><a href="docs-ru.html#build-upload">Инструкция по прошивке</a></div>
+</div>
+</section>
+<section class="section container stance-section feed-stage" id="standalone">
+<div class="stance">
+<div aria-hidden="true" class="stance-symbol">
+<div class="orbit orbit-1"></div>
+<div class="orbit orbit-2"></div>
+<div class="core-chip"><svg fill="none" height="110" stroke="currentColor" viewbox="0 0 110 110" width="110"><rect height="60" rx="9" stroke-width="2" width="60" x="25" y="25"></rect><path d="M45 25V13 M65 25V13 M32 85V97 M47 85V97 M63 85V97 M78 85V97 M25 55H13 M85 40H97 M85 55H97 M85 70H97" stroke-width="2"></path></svg><span>RP2040 / RP2350</span></div>
+</div>
+<div class="stance-text">
+<div class="eyebrow">САМОСТОЯТЕЛЬНОЕ ПРИЛОЖЕНИЕ</div>
+<h2>Слишком просто в Arduino IDE и слишком трудно в <em>PlatformIO</em>?</h2>
+<p>Pico Coder — альтернатива Arduino IDE и PlatformIO для Windows: проекты, сборка и прошивка в одном приложении без VS Code и других IDE.</p>
+<div class="stance-tags"><span>Без обязательных плагинов</span></div>
+</div>
+</div>
+</section>
+<section class="section container workflow-section feed-stage" id="workflow"><div class="section-head"><div class="eyebrow">ПРОЦЕСС</div><h2>Один понятный маршрут к устройству.</h2><p>Проект, сборка, прошивка и монитор — в одном окне.</p></div><div class="step-grid"><div class="step-card"><span class="step-number">01</span><div aria-hidden="true" class="step-track"></div><h3>Открой проект</h3><p>Создай проект с главным .cpp либо импортируй Arduino-скетч.</p></div><div class="step-card"><span class="step-number">02</span><div aria-hidden="true" class="step-track"></div><h3>Проверь и собери</h3><p>Pico Build Engine формирует прошивку UF2.</p></div><div class="step-card"><span class="step-number">03</span><div aria-hidden="true" class="step-track"></div><h3>Загрузи UF2</h3><p>Используй BOOTSEL-накопитель или поддерживаемый переход через COM.</p></div><div class="step-card"><span class="step-number">04</span><div aria-hidden="true" class="step-track"></div><h3>Проверь результат</h3><p>Открой монитор порта или плоттер.</p></div></div></section>
+<section class="section container docs-teaser feed-stage" id="docs"><div class="docs-teaser-card"><div><div class="eyebrow">ДОКУМЕНТЫ / РУКОВОДСТВО</div><h2>С чего начать в <em>Pico Coder?</em></h2><p>Первый запуск и импорт из Arduino IDE и PlatformIO — с примерами.</p></div><a class="btn btn-primary" href="docs-ru.html">Открыть инструкцию ↗</a></div></section>
+<section class="section container download-section feed-stage" id="download"><div class="download-shell"><div aria-hidden="true" class="download-glow"></div><div class="download-content"><div class="eyebrow">СКАЧАТЬ / WINDOWS</div><h2>Pico Coder — новая альтернатива<br/><span>привычным средам разработки!</span></h2><p>Портативная среда для RP2040/RP2350. Скачай последнюю версию с GitHub; SDK и toolchain устанавливаются из программы.</p><div class="download-folder-hint"><strong>Для первой установки выбирайте ZIP-архив.</strong> В архиве находится папка <code>Pico Coder</code>. Распакуйте её, например, в <code>C:\Dev\Pico Coder\</code>, и запустите <code>picocoder.exe</code> из этой папки. <strong>Отдельный EXE предназначен для автообновления.</strong> <a href="docs-ru.html#install">Инструкция ↗</a></div></div><div aria-live="polite" class="release-panel"><div class="release-top"><span>ПОСЛЕДНИЙ РЕЛИЗ</span><span class="release-dot"></span></div><strong id="release-version">—</strong><a class="btn btn-primary" href="https://github.com/RAAMVZ/Pico-Coder/releases/latest" id="download-latest">Открыть последний релиз на GitHub ↗</a><div class="release-meta" id="release-meta"></div></div></div></section>
+<section class="section container faq-section feed-stage" id="faq"><div class="section-head"><div class="eyebrow">КРАТКО О ГЛАВНОМ</div><h2>Вопросы перед стартом</h2></div><div class="faq-grid"><details><summary>Можно ли работать без интернета?</summary><p>После установки компонентов и библиотек — да. Первоначальная установка и обновления требуют интернета.</p></details><details><summary>Нужны ли Arduino IDE, PlatformIO или VS Code?</summary><p>Нет. Pico Coder имеет собственный Pico Build Engine; ему нужны устанавливаемые компиляторы и Arduino-Pico Core.</p></details><details><summary>Какой формат исходников основной?</summary><p>Главный файл нового проекта — .cpp. Импорт .ino сохранён.</p></details><details><summary>Можно ли записать UF2 без исходников?</summary><p>Да, если UF2 создан для соответствующего семейства RP2040 или RP2350 и плата доступна в BOOTSEL.</p></details><details><summary>Можно ли отдельно загрузить LittleFS?</summary><p>Доступен экспериментальный режим LittleFS: подготовка образа mklittlefs и загрузка picotool через BOOTSEL с проверкой схемы flash. На реальной плате ещё не проверено.</p></details><details><summary>Какие платы поддерживаются?</summary><p>Pico, Pico W, Pico 2, Pico 2 W и совместимые RP2040/RP2350 из каталога установленного Arduino-Pico Core.</p></details></div></section>
+</main>
+<nav aria-label="Навигация по разделам" class="feed-nav">
+<a aria-current="step" aria-label="Главная" href="#overview" title="Главная"><span class="feed-nav-dot"></span><span class="feed-nav-text">Главная</span></a>
+<a aria-label="Преимущества" href="#features" title="Преимущества"><span class="feed-nav-dot"></span><span class="feed-nav-text">Преимущества</span></a>
+<a aria-label="Библиотеки" href="#libraries" title="Библиотеки"><span class="feed-nav-dot"></span><span class="feed-nav-text">Библиотеки</span></a>
+<a aria-label="Прошивка" href="#flashing" title="Прошивка"><span class="feed-nav-dot"></span><span class="feed-nav-text">Прошивка</span></a>
+<a aria-label="О программе" href="#standalone" title="О программе"><span class="feed-nav-dot"></span><span class="feed-nav-text">О программе</span></a>
+<a aria-label="Процесс" href="#workflow" title="Процесс"><span class="feed-nav-dot"></span><span class="feed-nav-text">Процесс</span></a>
+<a aria-label="Документы" href="#docs" title="Документы"><span class="feed-nav-dot"></span><span class="feed-nav-text">Документы</span></a>
+<a aria-label="Скачать" href="#download" title="Скачать"><span class="feed-nav-dot"></span><span class="feed-nav-text">Скачать</span></a>
+<a aria-label="FAQ" href="#faq" title="FAQ"><span class="feed-nav-dot"></span><span class="feed-nav-text">FAQ</span></a>
+</nav>
+<footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="ru.html"><img alt="Pico Coder" class="footer-brand-logo" height="512" src="assets/picocoder-icon.png" width="512"/></a><p>Pico Coder — сфокусированная среда разработки</p><div class="footer-links"><a href="docs-ru.html">Документы</a><a data-repo-link="releases" href="https://github.com/RAAMVZ/Pico-Coder/releases">Все релизы</a><a data-repo-link="repo" href="https://github.com/RAAMVZ/Pico-Coder">GitHub</a><a href="#top">Наверх ↑</a></div></div></footer>
+<span id="site-total-visits" class="site-total-visits" data-counter-locale="ru" aria-label="Всего посещений сайта"></span>
+<script defer src="visit-counter.js?v=lang24h2"></script>
+</body></html>

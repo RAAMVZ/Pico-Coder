@@ -1,0 +1,11 @@
+https://raamvz.github.io/Pico-Coder/
+https://raamvz.github.io/Pico-Coder/ru.html
+https://raamvz.github.io/Pico-Coder/en.html
+https://raamvz.github.io/Pico-Coder/docs-ru.html
+https://raamvz.github.io/Pico-Coder/docs-en.html
+https://raamvz.github.io/Pico-Coder/audit-ru.html
+https://raamvz.github.io/Pico-Coder/audit-en.html
+https://raamvz.github.io/Pico-Coder/security-ru.html
+https://raamvz.github.io/Pico-Coder/security-en.html
+https://raamvz.github.io/Pico-Coder/sigstore-ru.html
+https://raamvz.github.io/Pico-Coder/sigstore-en.html

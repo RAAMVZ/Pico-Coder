@@ -1,0 +1,5 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://raamvz.github.io/Pico-Coder/sitemap.xml
+Sitemap: https://raamvz.github.io/Pico-Coder/sitemap.txt

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Pico Coder — Безопасность загрузки</title>
+<meta name="description" content="Отчёт Microsoft Defender с SHA-256 для EXE и ZIP.">
+<link rel="canonical" href="https://raamvz.github.io/Pico-Coder/security-ru.html">
+<link rel="alternate" hreflang="ru" href="https://raamvz.github.io/Pico-Coder/security-ru.html">
+<link rel="alternate" hreflang="en" href="https://raamvz.github.io/Pico-Coder/security-en.html">
+
+<link rel="icon" href="assets/favicon.ico?v=117-transparent" type="image/x-icon">
+<style>
+:root{color-scheme:light;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#10191c;background:#f7f9f9}
+*{box-sizing:border-box}body{margin:0;padding:35px 18px}main{max-width:860px;margin:auto;border-radius:16px;border:1px solid #d3e0db;background:#fff;padding:clamp(20px,4vw,40px);box-shadow:0 5px 28px #0b28200a}
+h1{font-size:clamp(1.5rem,3.5vw,2rem);line-height:1.2;margin:.4rem 0 1rem}p{line-height:1.65;margin:.5rem 0 1rem}
+.header-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}a{color:#086d63;overflow-wrap:anywhere}.back{display:inline-block;margin:2px 0 22px}
+.stat{padding:14px 0;border-top:1px solid #d7e4df;overflow-wrap:anywhere}.stat dt{font-weight:700;margin-bottom:5px}.stat dd{margin:0;overflow-wrap:anywhere;line-height:1.5}
+.stat dd.hash{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.85rem}
+#external-links{display:flex;gap:12px 24px;flex-wrap:wrap;margin:14px 0}.security-link{font-weight:600}
+#attestation{margin-top:20px}#attestation p{font-size:.95rem}.notice{border-left:3px solid #15847a;padding-left:13px;margin:16px 0 25px}
+#result[role="status"]{min-height:40px}
+</style>
+</head>
+<body>
+<main>
+<div class="header-row">
+  <a class="back" id="back-home" href="ru.html">Вернуться</a>
+</div>
+<h1 id="security-heading">Pico Coder — Безопасность загрузки</h1>
+<p id="security-description" class="notice">Отчёт Microsoft Defender с SHA-256 для EXE и ZIP.</p>
+<div id="result" role="status" aria-live="polite">Загрузка отчёта о проверке…</div>
+<div id="external-links"></div>
+<div id="attestation" class="stat" hidden></div>
+</main>
+<script src="site-config.js?v=1.1.13-cachefix"></script><script src="antivirus-badge.js"></script><script>
+(() => {
+  'use strict';
+  // This document has a fixed language. Query strings cannot switch languages.
+  const locale = 'ru';
+  const t = {
+      title:'Pico Coder — Безопасность загрузки', home:'Вернуться',
+      description:"Отчёт Microsoft Defender с SHA-256 для EXE и ZIP.",
+      loading:"Загружаем антивирусный отчёт…", unavailable:"Антивирусный отчёт для текущего релиза ещё не опубликован.",
+      version:'Версия', exeName:'Проверенный EXE', zipName:'Проверенный ZIP', exeHash:'EXE SHA-256', zipHash:'ZIP SHA-256',
+      verdict:"Конкретная угроза не выявлена",
+      scanDate:'Дата проверки (UTC)', sessionDate:'Общее время аудита (UTC)', windows:'Подпись Windows Authenticode', signed:'Действительна', unsigned:'Нет подписи Windows Authenticode',
+      updater:'Подпись обновлений Ed25519', verified:'Проверена', notVerified:'Не проверена',
+      detections:"обнаружений", clean:"Угрозы не обнаружены", engine:"движок", signatures:"сигнатуры", releaseLink:"Открыть релиз GitHub",
+      sigstore:'GitHub Artifact Attestations (Sigstore): файлы EXE и ZIP подтверждены',
+      sigExplanation:'Подтверждаются файлы EXE и ZIP релиза, а не сборка на GitHub и не отсутствие вредоносного кода.',
+      sigBundle:'Посмотреть Sigstore bundle'
+  };
+  const byId = id => document.getElementById(id);
+  document.documentElement.lang = locale;
+  document.title = t.title;
+  byId('back-home').href = locale + '.html';
+  byId('back-home').textContent = t.home;
+  byId('security-heading').textContent = t.title;
+  byId('security-description').textContent = t.description;
+  byId('result').textContent = t.loading;
+  function addRow(root, label, value, hash) {
+    const row = document.createElement('div'); row.className = 'stat';
+    const dt = document.createElement('dt'); dt.textContent = label;
+    const dd = document.createElement('dd'); dd.textContent = String(value);
+    if (hash) dd.className = 'hash';
+    row.append(dt,dd); root.append(row);
+  }
+  function addLink(root, caption, url) {
+    if (typeof url !== 'string' || !/^https:\/\//.test(url)) return;
+    const link=document.createElement('a');
+    link.className='security-link'; link.href=url; link.textContent=caption;
+    link.target='_blank'; link.rel='noopener noreferrer'; root.append(link);
+  }
+  async function showReport() {
+    const out=byId('result');
+    try {
+      const x = await window.loadAntivirusReport();
+      if (!x) { out.textContent = t.unavailable; return; }
+      out.textContent = '';
+      addRow(out, t.version, x.version);
+      const links = byId('external-links');
+      links.textContent = '';
+      for (const [kind, name, hashLabel, filename, hash] of [
+        ['exe', t.exeName, t.exeHash, x.filename, x.sha256],
+        ['zip', t.zipName, t.zipHash, x.zip_filename, x.zip_sha256]
+      ]) {
+        addRow(out, name, filename);
+        addRow(out, hashLabel, hash, true);
+        for (const [provider, label] of Object.entries(window.ESP32_ANTIVIRUS_PROVIDERS)) {
+          const scan = x.scans[provider]?.[kind];
+          if (!scan || (x.schema_version === 4 && provider !== "microsoft_defender")) continue;
+          let verdict = t.clean;
+          if (provider === 'microsoft_defender') verdict += ' · ' + t.engine + ' ' + scan.engine_version + ' · ' + t.signatures + ' ' + scan.signature_version;
+          addRow(out, label + ' · ' + kind.toUpperCase(), verdict);
+          addRow(out, t.scanDate, scan.scan_utc);
+          if (scan.url) addLink(links, label + ' — ' + kind.toUpperCase(), scan.url);
+        }
+      }
+      if (x.audit_session_utc) addRow(out,t.sessionDate,x.audit_session_utc);
+      addRow(out,t.windows,x.windows_authenticode.verified ?
+        t.signed + (x.windows_authenticode.signer ? ': '+x.windows_authenticode.signer : '') : t.unsigned);
+      addRow(out,t.updater,x.updater_ed25519_verified ? t.verified : t.notVerified);
+      addLink(links,t.releaseLink,x.github_release);
+      await showAttestation(x);
+    } catch (_) { out.textContent = t.unavailable; }
+  }
+  async function showAttestation(report) {
+    try {
+      const r=await fetch('./security/attestation.json?cacheBust='+Date.now(),{cache:'no-store'});
+      if (!r.ok) return;
+      const a=await r.json();
+      if (!a || a.schema_version!==1 || a.verified!==true ||
+          a.release_tag!==report.release_tag || a.sha256!==report.sha256 ||
+          a.zip_sha256!==report.zip_sha256 || a.github_release!==report.github_release ||
+          a.workflow!=='RAAMVZ/Pico-Coder/.github/workflows/pico-coder-release-attestation.yml' ||
+          a.bundle_url!=='https://github.com/RAAMVZ/Pico-Coder/releases/download/'+
+            a.release_tag+'/Pico-Coder-'+a.release_tag+'.sigstore.json') return;
+      const target=byId('attestation'); target.textContent='';
+      const heading=document.createElement('strong'); heading.textContent=t.sigstore; target.append(heading);
+      const note=document.createElement('p'); note.textContent=t.sigExplanation; target.append(note);
+      addLink(target,t.sigBundle,a.bundle_url);
+      const pre=document.createElement('pre'); pre.style.whiteSpace='pre-wrap';
+      pre.textContent='gh attestation verify picocoder.exe --repo RAAMVZ/Pico-Coder'; target.append(pre);
+      target.hidden=false;
+    } catch (_) { /* No verified Sigstore status if proof is missing. */ }
+  }
+  showReport();
+})();
+</script>
+</body>
+</html>

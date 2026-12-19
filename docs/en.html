@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html class="feed-page" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Pico Coder — RP2040/RP2350 IDE for Windows</title>
+<meta content="Pico Coder is a portable Windows IDE for Raspberry Pi Pico, Pico W, Pico 2 and RP2040/RP2350 boards. C++ projects, UF2 builds, BOOTSEL upload and Serial Monitor." name="description"/>
+<meta content="index,follow,max-image-preview:large" name="robots"/>
+<meta content="#080d16" name="theme-color"/>
+<link href="https://raamvz.github.io/Pico-Coder/en.html" rel="canonical"/>
+<link href="https://raamvz.github.io/Pico-Coder/ru.html" hreflang="ru" rel="alternate"/>
+<link href="https://raamvz.github.io/Pico-Coder/en.html" hreflang="en" rel="alternate"/>
+<link href="https://raamvz.github.io/Pico-Coder/" hreflang="x-default" rel="alternate"/>
+<meta content="website" property="og:type">
+<meta content="Pico Coder" property="og:site_name"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="ru_RU" property="og:locale:alternate"/>
+<meta content="Pico Coder — RP2040/RP2350 IDE for Windows" property="og:title"/>
+<meta content="Pico Coder is a portable Windows IDE for Raspberry Pi Pico, Pico W, Pico 2 and RP2040/RP2350 boards. C++ projects, UF2 builds, BOOTSEL upload and Serial Monitor." property="og:description"/>
+<meta content="https://raamvz.github.io/Pico-Coder/en.html" property="og:url"/>
+<meta content="https://raamvz.github.io/Pico-Coder/assets/social-preview.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Pico Coder — standalone RP2040/RP2350 IDE for Windows" property="og:image:alt">
+<meta content="summary_large_image" name="twitter:card">
+<meta content="Pico Coder — RP2040/RP2350 IDE for Windows" name="twitter:title"/>
+<meta content="Pico Coder is a portable Windows IDE for Raspberry Pi Pico, Pico W, Pico 2 and RP2040/RP2350 boards. C++ projects, UF2 builds, BOOTSEL upload and Serial Monitor." name="twitter:description"/>
+<meta content="https://raamvz.github.io/Pico-Coder/assets/social-preview.png" name="twitter:image"/>
+<link href="assets/favicon.png" rel="icon" type="image/png"/>
+<link href="assets/picocoder-icon.png" rel="apple-touch-icon"/>
+<link href="style.css?v=brand-partners-5" rel="stylesheet"/>
+<script defer="" src="site-config.js?v=1.1.13-cachefix"></script>
+<script defer="" src="app.js"></script>
+<script defer="" src="slide-navigation.js?v=113-adaptive-slides"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Pico Coder", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows", "url": "https://raamvz.github.io/Pico-Coder/en.html", "image": "https://raamvz.github.io/Pico-Coder/assets/social-preview.png", "description": "Pico Coder is a portable Windows IDE for Raspberry Pi Pico, Pico W, Pico 2 and RP2040/RP2350 boards. C++ projects, UF2 builds, BOOTSEL upload and Serial Monitor.", "featureList": ["MicroPython", "C++ editor and Arduino/PlatformIO import", "RP2040/RP2350 UF2 build", "BOOTSEL upload", "Serial Monitor and plotter", "Project-local libraries"], "softwareHelp": "https://github.com/RAAMVZ/Pico-Coder/releases", "isAccessibleForFree": true, "downloadUrl": "https://github.com/RAAMVZ/Pico-Coder/releases/latest", "inLanguage": "en", "sameAs": ["https://github.com/RAAMVZ/Pico-Coder"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need Arduino IDE?", "acceptedAnswer": {"@type": "Answer", "text": "No. Pico Coder uses its own build engine after installing Arduino-Pico and its tools."}}, {"@type": "Question", "name": "Which boards are supported?", "acceptedAnswer": {"@type": "Answer", "text": "Pico, Pico W, Pico 2, Pico 2 W and compatible RP2040/RP2350 boards listed by the installed core."}}, {"@type": "Question", "name": "How do I upload firmware?", "acceptedAnswer": {"@type": "Answer", "text": "Build a UF2 and connect the board in BOOTSEL mode. Supported boards may enter BOOTSEL via a serial reset."}}, {"@type": "Question", "name": "Can I flash LittleFS separately?", "acceptedAnswer": {"@type": "Answer", "text": "An experimental mode uses mklittlefs and picotool. Rebuild for the selected flash layout and use BOOTSEL; hardware testing is still required."}}, {"@type": "Question", "name": "What is the main source format?", "acceptedAnswer": {"@type": "Answer", "text": ".cpp, with .ino import retained for compatibility."}}]}</script>
+
+<script defer="" src="github-attestation-badge.js"></script>
+</meta></meta></meta><script defer src="antivirus-badge.js"></script>
+</head>
+<body id="top">
+<div aria-hidden="true" class="ambient ambient-a"></div><div aria-hidden="true" class="ambient ambient-b"></div>
+<header class="site-header">
+<div class="container header-inner">
+<a aria-label="ESP32 Coder" class="brand-partner" href="https://raamvz.github.io/ESP32-Coder/" target="_blank" rel="noopener noreferrer"><img alt="ESP32 Coder" decoding="async" height="538" src="assets/esp32coder-logo.png" width="1881"/></a>
+<a aria-label="Pico Coder" aria-current="page" class="brand is-current" href="en.html">
+<img alt="Pico Coder" class="brand-logo-full" decoding="async" height="544" src="assets/picocoder-logo.png?v=117-black" width="2048"/>
+</a>
+<a aria-label="AVR Coder" class="brand-partner" href="https://raamvz.github.io/AVR-Coder/" target="_blank" rel="noopener noreferrer"><img alt="AVR Coder" decoding="async" height="538" src="assets/avrcoder-logo.png" width="1641"/></a>
+<nav aria-label="Navigation" class="main-nav">
+<a href="#features">Features</a><a href="#libraries">Libraries</a><a href="#flashing">Flashing</a><a href="#workflow">Workflow</a><a href="docs-en.html">Docs</a><a href="#faq">FAQ</a><a href="ru.html" lang="ru" hreflang="ru" aria-label="Русский">RU</a>
+</nav>
+<a class="nav-download" href="https://github.com/RAAMVZ/Pico-Coder">GitHub <span aria-hidden="true">↗</span></a>
+</div>
+</header>
+<main>
+<div class="feed-stage feed-hero-stage" id="overview">
+<section aria-labelledby="hero-heading" class="hero container">
+<div class="hero-copy">
+<h1 id="hero-heading"><span><em>One workspace</em></span></h1>
+<p class="hero-intro"><strong>Pico Coder is a free, portable Windows IDE for Arduino C++ and MicroPython on RP2040 and RP2350.</strong> Build and flash UF2 firmware, run scripts on the board, and inspect output in the Serial Monitor.</p>
+<div aria-label="For Arduino IDE and PlatformIO users" class="audience-grid"><div class="audience-card"><span class="audience-label">ARDUINO IDE</span><strong>Easy to get started</strong><span>Import sketches and libraries</span></div><div class="audience-card"><span class="audience-label">PLATFORMIO</span><strong>Ready for bigger projects</strong><span>Projects, dependencies and cached builds</span></div></div>
+<div class="hero-actions"><a class="btn btn-primary" href="https://github.com/RAAMVZ/Pico-Coder/releases/latest" id="hero-download"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18"><path d="M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4"></path></svg>Download for Windows</a><a class="btn btn-subtle" href="#features">Explore the tools <span aria-hidden="true">↗</span></a></div>
+<p class="hero-live-release">Latest GitHub version: <a aria-label="Latest GitHub version" data-latest-version="" href="https://github.com/RAAMVZ/Pico-Coder/releases/latest">checking…</a></p>
+<div aria-label="OpenAI Codex CLI code security audit" class="hero-security-panel">
+<div class="hero-security-heading"><svg aria-hidden="true" class="trust-title-icon" fill="none" height="29" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.0" viewbox="0 0 24 24" width="29"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path><path d="m9 12 2 2 4-4"></path></svg><a class="hero-security-title" href="./audit-en.html" title="Reports will be available after a Pico Coder release has been audited.">Pico Coder audits: after release</a></div>
+<div class="hero-security-badges">
+<a class="hero-antivirus-badge trust-badge" href="./security-en.html" data-antivirus-badge="en" aria-label="Open the Microsoft Defender report for the published EXE and ZIP" target="_blank" rel="noopener noreferrer"><img class="trust-brand-icon" src="./assets/antivirus-logos.svg" width="83" height="31" style="flex:0 0 83px;max-width:83px" alt="" title="Microsoft Defender"><span class="trust-badge-text">Antivirus report</span><svg class="trust-check" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.7"/><path d="m4.7 8.2 2.2 2.1 4.5-4.7"/></svg></a>
+<a aria-label="Open GitHub Sigstore attestation results" class="hero-github-attestation-badge trust-badge" data-github-attestation-badge="en" href="./sigstore-en.html" rel="noopener noreferrer" target="_blank" title="Reports will be available after a Pico Coder release has been audited."><svg aria-hidden="true" class="trust-brand-icon trust-brand-icon-gh" fill="currentColor" height="29" viewbox="0 0 24 24" width="29"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.64c.55.1.76-.24.76-.54v-2.06c-3.09.68-3.74-1.31-3.74-1.31-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.7 1.15 1.7 1.15 1 .7 2.61.49 3.25.37.1-.72.39-1.21.71-1.49-2.47-.28-5.08-1.23-5.08-5.49 0-1.21.43-2.2 1.15-2.98-.12-.28-.5-1.41.11-2.94 0 0 .94-.3 3.05 1.14A10.7 10.7 0 0 1 12 6.72c.95 0 1.9.13 2.79.37 2.11-1.44 3.04-1.14 3.04-1.14.61 1.53.23 2.66.12 2.94.71.78 1.14 1.77 1.14 2.98 0 4.27-2.61 5.2-5.1 5.48.4.35.76 1.03.76 2.08V22c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"></path></svg><span class="trust-badge-text">Pico Coder audits: after release</span><svg aria-hidden="true" class="trust-check" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" viewbox="0 0 16 16" width="15"><circle cx="8" cy="8" r="6.7"></circle><path d="m4.7 8.2 2.2 2.1 4.5-4.7"></path></svg></a>
+</div>
+</div>
+<p class="hero-download-note"><strong>Choose the ZIP archive</strong> containing the <code>Pico Coder</code> folder. The separate EXE release asset is for automatic updates.</p>
+</div>
+<div aria-label="Pico Coder interface with the Pico_Smart_Monitor example project" class="hero-art hero-screenshot">
+<div aria-hidden="true" class="art-grid"></div>
+<div class="screenshot-carousel" data-carousel="">
+<button aria-label="Previous screenshot" class="carousel-arrow prev" type="button"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="22"><path d="M15 18 9 12l6-6"></path></svg></button>
+<div class="carousel-track">
+<figure class="screenshot-figure carousel-slide is-active">
+<a aria-label="Open full-size screenshot" class="interface-shot" href="assets/interface-en-pico.png?v=pico-smart-monitor-1" rel="noopener" target="_blank" title="Open full-size screenshot">
+<img alt="Pico Coder editor with the Pico_Smart_Monitor project" decoding="async" fetchpriority="high" height="825" src="assets/interface-en-pico.png?v=pico-smart-monitor-1" width="1538"/>
+<span aria-hidden="true" class="screenshot-zoom">↗</span>
+</a>
+</figure>
+<figure class="screenshot-figure carousel-slide">
+<a aria-label="Open serial monitor screenshot" class="interface-shot" href="assets/serial-en-pico.png?v=pico-smart-monitor-1" rel="noopener" target="_blank" title="Open serial monitor screenshot">
+<img alt="Pico Coder Serial Monitor showing ADC output from Pico_Smart_Monitor" decoding="async" height="825" src="assets/serial-en-pico.png?v=pico-smart-monitor-1" width="1538"/>
+<span aria-hidden="true" class="screenshot-zoom">↗</span>
+</a>
+</figure>
+<figure class="screenshot-figure carousel-slide">
+<a aria-label="Open plotter screenshot" class="interface-shot" href="assets/plotter-en-pico.png?v=pico-smart-monitor-1" rel="noopener" target="_blank" title="Open plotter screenshot">
+<img alt="Pico Coder plotter showing ADC and Avg curves from Pico_Smart_Monitor" decoding="async" height="825" src="assets/plotter-en-pico.png?v=pico-smart-monitor-1" width="1538"/>
+<span aria-hidden="true" class="screenshot-zoom">↗</span>
+</a>
+</figure>
+</div>
+<button aria-label="Next screenshot" class="carousel-arrow next" type="button"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="22"><path d="m9 18 6-6-6-6"></path></svg></button>
+<div aria-label="Choose screenshot" class="carousel-dots">
+<button aria-label="Slide 1" class="carousel-dot is-active" type="button"></button>
+<button aria-label="Slide 2" class="carousel-dot" type="button"></button>
+<button aria-label="Slide 3" class="carousel-dot" type="button"></button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<section aria-labelledby="benefits-title" class="section container benefits-section feed-stage" id="features">
+<div class="section-head"><div class="eyebrow">KEY ADVANTAGES</div><h2 id="benefits-title">Easy to start. <em>Powerful enough to grow.</em></h2><p>Build projects for RP2040 and RP2350 without a separate IDE.</p></div>
+<div class="benefits-grid">
+<article class="benefit-card"><span class="benefit-index">01 / OFFLINE</span><span aria-hidden="true" class="benefit-symbol">◎</span><h3>Offline after setup</h3><p>Once the core, tools and libraries are installed, compile and flash UF2 images without internet.</p></article>
+<article class="benefit-card"><span class="benefit-index">02 / ALL IN ONE</span><span aria-hidden="true" class="benefit-symbol">▣</span><h3>One integrated workspace</h3><p>Arduino C++, UF2, Serial Monitor, plotter and <a href="docs-en.html#micropython">MicroPython</a>.</p></article>
+<article class="benefit-card benefit-turbo"><span class="benefit-index">03 / TURBO BUILD</span><span aria-hidden="true" class="benefit-symbol">ϟ</span><h3>Incremental builds</h3><p>The Pico Build Engine supports caching and parallel compilation.</p></article>
+<article class="benefit-card"><span class="benefit-index">04 / SMART SCAN</span><span aria-hidden="true" class="benefit-symbol">◇</span><h3>Dependency analysis</h3><p>Analyzes source files and project library dependencies.</p></article>
+<article class="benefit-card"><span class="benefit-index">05 / BOARDS</span><span aria-hidden="true" class="benefit-symbol">⬡</span><h3>RP2040 and RP2350 boards</h3><p>Raspberry Pi Pico, Pico W, Pico 2, Pico 2 W and compatible boards supported by the core.</p></article>
+<article class="benefit-card"><span class="benefit-index">06 / IMPORT</span><span aria-hidden="true" class="benefit-symbol">⇣</span><h3>Arduino and PlatformIO import</h3><p>Import .ino/.cpp sources and project-local libraries.</p></article>
+<article class="benefit-card benefit-card-updates"><span class="benefit-index">07 / NO DISTRACTIONS</span><div class="benefit-update-copy"><h3>Updates on your terms</h3><p>Available updates are shown in the interface. You choose when to update the app, core and tools.</p></div><span aria-hidden="true" class="benefit-symbol">◌</span></article>
+</div>
+</section>
+<section aria-labelledby="libraries-title" class="section container libraries-section feed-stage" id="libraries">
+<div class="section-head"><div class="eyebrow">LIBRARY MANAGER</div><h2 id="libraries-title">Libraries and dependencies. <em>Fully under control.</em></h2><p>Manage Arduino-Pico libraries in each project’s libs folder.</p></div>
+<div class="libraries-layout">
+<div class="libraries-spotlight">
+<div class="spotlight-top"><span class="spotlight-mark">📚</span><span class="spotlight-kicker">LIBRARIES FROM GITHUB</span></div>
+<h3>Find libraries directly on <em>GitHub</em></h3>
+<p>Search for libraries on GitHub and install them in Coder.</p>
+<div class="spotlight-chips"><span>Search</span><span>Install</span><span>Update</span></div>
+<div aria-hidden="true" class="spotlight-decoration">#include &lt;Arduino.h&gt;<br/>#include &lt;WiFi.h&gt;<br/>#include &lt;ArduinoJson.h&gt;</div>
+</div>
+<div class="library-list">
+<article class="library-line"><span aria-hidden="true" class="library-check">✓</span><div><h3>Search, install and update</h3><p>Manage libraries directly in the app — no manual copying for typical tasks.</p></div></article>
+<article class="library-line"><span aria-hidden="true" class="library-check">✓</span><div><h3>Import from Arduino IDE</h3><p>Import libraries from the shared Arduino IDE folder.</p></div></article>
+<article class="library-line"><span aria-hidden="true" class="library-check">✓</span><div><h3>Automatic dependency analysis</h3><p>Detects which libraries are really required by the project.</p></div></article>
+<article class="library-line"><span aria-hidden="true" class="library-check">✓</span><div><h3>Smart cleanup</h3><p>Removes unused libraries after verify or build.</p></div></article>
+<article class="library-line"><span aria-hidden="true" class="library-check">✓</span><div><h3>Libraries kept per project</h3><p>Each project has its own separate library set.</p></div></article>
+</div>
+</div>
+</section>
+<section class="section container flash-section feed-stage" id="flashing">
+<div class="section-head flash-head"><div class="eyebrow">FLASH TOOLKIT</div><h2>Pico flashing: UF2 and BOOTSEL</h2><p>Build a UF2 for your target family and upload it using the board bootloader.</p></div>
+<div class="flash-panel">
+<div aria-hidden="true" class="flash-panel-lines"></div>
+<div class="flash-cards"><article class="flash-card"><div class="file-emblem"><svg aria-hidden="true" fill="none" height="54" viewbox="0 0 48 54" width="48"><path d="M7 3h22l12 12v35H7z" stroke="currentColor" stroke-width="1.5"></path><path d="M29 3v13h12" stroke="currentColor" stroke-width="1.5"></path></svg><span>.UF2</span></div><div><span class="flash-number">01 — FIRMWARE</span><h3>Ready-made UF2</h3><p>Compile .cpp into UF2 or select a compatible ready-made firmware image.</p></div></article>
+<div aria-hidden="true" class="flash-divider"><span>+</span></div>
+<article class="flash-card"><div class="file-emblem blue-file"><svg aria-hidden="true" fill="none" height="54" viewbox="0 0 48 54" width="48"><path d="M7 3h22l12 12v35H7z" stroke="currentColor" stroke-width="1.5"></path><path d="M29 3v13h12" stroke="currentColor" stroke-width="1.5"></path></svg><span>USB</span></div><div><span class="flash-number">02 — BOOTLOADER</span><h3>BOOTSEL mode</h3><p>Hold BOOTSEL while connecting USB, then copy the UF2 to the detected drive.</p></div></article></div>
+<div class="flash-bottom"><span>ⓘ The UF2 must match RP2040 or RP2350. Experimental LittleFS flashing requires a matching flash/FS layout, firmware build and BOOTSEL.</span><a href="docs-en.html#build-upload">Read the upload guide</a></div>
+</div>
+</section>
+<section class="section container stance-section feed-stage" id="standalone">
+<div class="stance">
+<div aria-hidden="true" class="stance-symbol">
+<div class="orbit orbit-1"></div><div class="orbit orbit-2"></div>
+<div class="core-chip"><svg fill="none" height="110" stroke="currentColor" viewbox="0 0 110 110" width="110"><rect height="60" rx="9" stroke-width="2" width="60" x="25" y="25"></rect><path d="M45 25V13 M65 25V13 M32 85V97 M47 85V97 M63 85V97 M78 85V97 M25 55H13 M85 40H97 M85 55H97 M85 70H97" stroke-width="2"></path></svg><span>RP2040 / RP2350</span></div>
+</div>
+<div class="stance-text">
+<div class="eyebrow">STANDALONE APPLICATION</div>
+<h2>Too simple in Arduino IDE and too difficult in <em>PlatformIO</em>?</h2>
+<p>Pico Coder is a Windows alternative to Arduino IDE and PlatformIO: manage projects, build firmware and flash RP2040/RP2350 boards in one app, without VS Code or other IDEs.</p>
+<div class="stance-tags"><span>No mandatory plugins</span></div>
+</div>
+</div>
+</section>
+<section class="section container workflow-section feed-stage" id="workflow"><div class="section-head"><div class="eyebrow">WORKFLOW</div><h2>One clear path to the device.</h2><p>Build, flash and monitor in one app.</p></div><div class="step-grid"><div class="step-card"><span class="step-number">01</span><div aria-hidden="true" class="step-track"></div><h3>Open a project</h3><p>Create a .cpp project or import an Arduino sketch.</p></div><div class="step-card"><span class="step-number">02</span><div aria-hidden="true" class="step-track"></div><h3>Check and build</h3><p>Pico Build Engine produces a UF2 firmware file.</p></div><div class="step-card"><span class="step-number">03</span><div aria-hidden="true" class="step-track"></div><h3>Upload UF2</h3><p>Use the BOOTSEL drive or a supported COM-port reset.</p></div><div class="step-card"><span class="step-number">04</span><div aria-hidden="true" class="step-track"></div><h3>Inspect the result</h3><p>Open Serial Monitor or plotter.</p></div></div></section>
+<section class="section container docs-teaser feed-stage" id="docs"><div class="docs-teaser-card"><div><div class="eyebrow">DOCS / GETTING STARTED</div><h2>How to get started with <em>Pico Coder?</em></h2><p>First launch and Arduino/PlatformIO imports, with examples.</p></div><a class="btn btn-primary" href="docs-en.html">Read the docs ↗</a></div></section>
+<section class="section container download-section feed-stage" id="download"><div class="download-shell"><div aria-hidden="true" class="download-glow"></div><div class="download-content"><div class="eyebrow">DOWNLOAD / WINDOWS</div><h2>Keep Pico in focus.<br/><span>Everything else in one workspace.</span></h2><p>Portable Windows IDE. Get the latest release on GitHub; install Pico components from the app.</p><div class="download-folder-hint"><strong>For first-time installation, choose the ZIP archive.</strong> It includes the <code>Pico Coder</code> folder. Extract it, for example, to <code>C:\Dev\Pico Coder\</code>and run <code>picocoder.exe</code> inside it. <strong>The separate EXE is for auto-updates.</strong> <a href="docs-en.html#install">Installation guide ↗</a></div></div><div aria-live="polite" class="release-panel"><div class="release-top"><span>LATEST RELEASE</span><span class="release-dot"></span></div><strong id="release-version">—</strong><a class="btn btn-primary" href="https://github.com/RAAMVZ/Pico-Coder/releases/latest" id="download-latest">Open latest release on GitHub ↗</a><div class="release-meta" id="release-meta"></div></div></div></section>
+<section class="section container faq-section feed-stage" id="faq"><div class="section-head"><div class="eyebrow">GOOD TO KNOW</div><h2>Before you get started</h2></div><div class="faq-grid"><details><summary>Can I work offline?</summary><p>Yes, once the core, tools and libraries are installed. Initial installation and updates require internet.</p></details><details><summary>Do I need Arduino IDE, PlatformIO or VS Code?</summary><p>No. Pico Coder uses its own Pico Build Engine with installed compilers and Arduino-Pico Core.</p></details><details><summary>What is the primary source format?</summary><p>New projects use a .cpp main file. Importing .ino remains supported.</p></details><details><summary>Can I upload a UF2 without source code?</summary><p>Yes, if the UF2 matches the RP2040 or RP2350 family and the board is in BOOTSEL mode.</p></details><details><summary>Can I upload LittleFS separately?</summary><p>An experimental mode builds LittleFS with mklittlefs and flashes it via picotool/BOOTSEL after a matching firmware build. Not yet hardware-tested.</p></details></div></section>
+</main>
+<nav aria-label="Section navigation" class="feed-nav">
+<a aria-current="step" aria-label="Home" href="#overview" title="Home"><span class="feed-nav-dot"></span><span class="feed-nav-text">Home</span></a>
+<a aria-label="Features" href="#features" title="Features"><span class="feed-nav-dot"></span><span class="feed-nav-text">Features</span></a>
+<a aria-label="Libraries" href="#libraries" title="Libraries"><span class="feed-nav-dot"></span><span class="feed-nav-text">Libraries</span></a>
+<a aria-label="Flashing" href="#flashing" title="Flashing"><span class="feed-nav-dot"></span><span class="feed-nav-text">Flashing</span></a>
+<a aria-label="About" href="#standalone" title="About"><span class="feed-nav-dot"></span><span class="feed-nav-text">About</span></a>
+<a aria-label="Workflow" href="#workflow" title="Workflow"><span class="feed-nav-dot"></span><span class="feed-nav-text">Workflow</span></a>
+<a aria-label="Docs" href="#docs" title="Docs"><span class="feed-nav-dot"></span><span class="feed-nav-text">Docs</span></a>
+<a aria-label="Download" href="#download" title="Download"><span class="feed-nav-dot"></span><span class="feed-nav-text">Download</span></a>
+<a aria-label="FAQ" href="#faq" title="FAQ"><span class="feed-nav-dot"></span><span class="feed-nav-text">FAQ</span></a>
+</nav>
+<footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="en.html"><img alt="Pico Coder" class="footer-brand-logo" height="512" src="assets/picocoder-icon.png" width="512"/></a><p>Pico Coder — a focused workspace for RP2040 and RP2350 development</p><div class="footer-links"><a href="docs-en.html">Docs</a><a data-repo-link="releases" href="https://github.com/RAAMVZ/Pico-Coder/releases">All releases</a><a data-repo-link="repo" href="https://github.com/RAAMVZ/Pico-Coder">GitHub</a><a href="#top">Back to top ↑</a></div></div></footer>
+<span id="site-total-visits" class="site-total-visits" data-counter-locale="en" aria-label="Total site visits"></span>
+<script defer src="visit-counter.js?v=lang24h2"></script>
+</body></html>
