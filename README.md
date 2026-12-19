@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="760" alt="Pico Coder" src="docs/assets/picocoder-logo.png" />
+<img width="760" alt="Pico Coder" src="docs/assets/Pico_Coder_black_cropped.png" />
 
 ### Free portable offline IDE for RP2040 and RP2350 on Windows
 
