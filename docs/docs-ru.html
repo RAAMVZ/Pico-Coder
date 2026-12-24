@@ -3,19 +3,19 @@
 <html lang="ru"><head>
 <meta charset="utf-8"/>
 <meta name="robots" content="index,follow,max-image-preview:large"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>Pico Coder — документация по MicroPython и Arduino C++</title>
-<meta name="description" content="Настройка Pico Coder, готовый пример Pico_Smart_Monitor, MicroPython, импорт Arduino IDE и PlatformIO, библиотеки, сборка и прошивка UF2 для RP2040 и RP2350.">
+<title>Pico Coder — документация по Arduino C++, MicroPython и Rust</title>
+<meta name="description" content="Настройка Pico Coder, готовый пример Pico_Smart_Monitor, Arduino C++, MicroPython и Rust (beta), импорт Arduino IDE и PlatformIO, библиотеки, сборка и прошивка UF2 для RP2040 и RP2350.">
 <link href="https://raamvz.github.io/Pico-Coder/docs-ru.html" rel="canonical"/>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Pico Coder">
 <meta property="og:locale" content="ru_RU">
-<meta property="og:title" content="Pico Coder — документация по MicroPython и Arduino C++">
-<meta property="og:description" content="Настройка Pico Coder, готовый пример Pico_Smart_Monitor, MicroPython, импорт Arduino IDE и PlatformIO, библиотеки, сборка и прошивка UF2 для RP2040 и RP2350.">
+<meta property="og:title" content="Pico Coder — документация по Arduino C++, MicroPython и Rust">
+<meta property="og:description" content="Настройка Pico Coder, готовый пример Pico_Smart_Monitor, Arduino C++, MicroPython и Rust (beta), импорт Arduino IDE и PlatformIO, библиотеки, сборка и прошивка UF2 для RP2040 и RP2350.">
 <meta property="og:url" content="https://raamvz.github.io/Pico-Coder/docs-ru.html">
 <meta property="og:image" content="https://raamvz.github.io/Pico-Coder/assets/social-preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Pico Coder — документация по MicroPython и Arduino C++">
-<meta name="twitter:description" content="Настройка Pico Coder, готовый пример Pico_Smart_Monitor, MicroPython, импорт Arduino IDE и PlatformIO, библиотеки, сборка и прошивка UF2 для RP2040 и RP2350.">
+<meta name="twitter:title" content="Pico Coder — документация по Arduino C++, MicroPython и Rust">
+<meta name="twitter:description" content="Настройка Pico Coder, готовый пример Pico_Smart_Monitor, Arduino C++, MicroPython и Rust (beta), импорт Arduino IDE и PlatformIO, библиотеки, сборка и прошивка UF2 для RP2040 и RP2350.">
 <meta name="twitter:image" content="https://raamvz.github.io/Pico-Coder/assets/social-preview.png">
 <link href="https://raamvz.github.io/Pico-Coder/docs-ru.html" hreflang="ru" rel="alternate"/>
 <link href="https://raamvz.github.io/Pico-Coder/docs-en.html" hreflang="en" rel="alternate"/>
@@ -37,9 +37,9 @@
 <div class="docs-breadcrumb"><a href="ru.html">Главная</a><span>/</span><span>Документы</span></div>
 <div class="eyebrow">РУКОВОДСТВО / PICO CODER <span class="wver" data-doc-version>v1.1.0</span></div>
 <h1>Начните работать <em>без лишних настроек</em></h1>
-<p>Первый запуск, проекты MicroPython, импорт из Arduino IDE и PlatformIO.</p>
+<p>Первый запуск, Arduino C++, MicroPython, Rust (beta), импорт из Arduino IDE и PlatformIO.</p>
 
-</section><div class="container docs-layout"><aside class="docs-sidebar"><div class="docs-sidebar-title">СОДЕРЖАНИЕ</div><a href="#install">01 · Установка</a><a href="#first-run">02 · Первый запуск</a><a href="#coder-project">03 · Проект Coder</a><a href="#arduino">04 · Импорт Arduino IDE</a><a href="#platformio">05 · Импорт PlatformIO</a><a href="#libraries-doc">06 · Импорт и очистка libs</a><a href="#build-upload">07 · Сборка и прошивка</a><a href="#micropython">08 · Проект MicroPython</a><a href="#troubleshooting">09 · Частые вопросы</a></aside><div class="docs-body">
+</section><div class="container docs-layout"><aside class="docs-sidebar"><div class="docs-sidebar-title">СОДЕРЖАНИЕ</div><a href="#install">01 · Установка</a><a href="#first-run">02 · Первый запуск</a><a href="#coder-project">03 · Проект Coder</a><a href="#arduino">04 · Импорт Arduino IDE</a><a href="#platformio">05 · Импорт PlatformIO</a><a href="#libraries-doc">06 · Импорт и очистка libs</a><a href="#build-upload">07 · Сборка и прошивка</a><a href="#micropython">08 · Проект MicroPython</a><a href="#rust">09 · Rust (beta)</a><a href="#troubleshooting">10 · Частые вопросы</a></aside><div class="docs-body">
 <section class="docs-section" id="install"><div class="docs-step">01 / ПЕРВЫЙ ЗАПУСК</div><h2>Установка — в отдельную папку</h2>
 <div class="docs-notice"><strong>Рекомендуем скачивать ZIP-архив с папкой <code>Pico Coder</code> внутри.</strong> На <a href="https://github.com/RAAMVZ/Pico-Coder/releases/latest">странице последнего релиза GitHub</a> выбирайте именно ZIP. Отдельный файл <code>.exe</code> в списке релиза предназначен для автоматического обновления. Не запускайте программу прямо из архива или временной папки: компоненты, кэш, настройки и проекты требуют постоянной папки с правом записи.</div>
 <ol><li>Откройте <a href="https://github.com/RAAMVZ/Pico-Coder/releases/latest">последний релиз Pico Coder</a> и скачайте <strong>ZIP-архив</strong>.</li><li>Создайте постоянный каталог для программ, например <code>C:\Dev</code> (желательно без кириллицы и OneDrive).</li><li>Распакуйте из ZIP <strong>папку <code>Pico Coder</code> целиком</strong>. В результате получится <code>C:\Dev\Pico Coder</code>.</li><li>Запускайте <code>picocoder.exe</code> из этой папки. Сохраняйте каталог целиком при дальнейшей работе; отдельный EXE из GitHub Releases используйте только по назначению механизма автообновления.</li></ol>
@@ -56,7 +56,7 @@
 │       ├── SettingsStore.h / SettingsStore.cpp
 │       └── picocoder.ini
 └── \runtime\pico\build-cache</code></pre>
-<p class="docs-muted">Не рекомендуем <code>Program Files</code> без прав записи. Папка Projects создаётся программой автоматически; при первом запуске в неё копируется готовый пример <code>Pico_Smart_Monitor</code>.</p><h3 id="shared-projects">Общая папка проектов для нескольких ПК</h3>
+<h3 id="shared-projects">Общая папка проектов для нескольких ПК</h3>
 <p>В локальной программе откройте <strong>«Быстрый старт» → «Задать папку проектов»</strong>. Выберите папку <code>Projects</code> на сетевом ресурсе или в синхронизируемом облаке, например <code>\\Компьютер\Pico Coder\Projects</code>. Программа проверит, что в папках проектов есть файл <code>picocoder.ini</code>, и проверит доступ на запись. Удалённая копия программы может оставаться закрытой.</p>
 <p>Для редактирования нужен доступ на запись. При работе с облачной папкой клиент синхронизации передаёт изменения между компьютерами, а сборка выполняется локально.</p>
 </section>
@@ -92,7 +92,18 @@ s
 <section class="docs-section" id="libraries-doc"><div class="docs-step">06 / БИБЛИОТЕКИ И ЗАВИСИМОСТИ</div><h2>Библиотеки проекта в \libs</h2><p>Размещайте сторонние библиотеки в подпапках \libs рядом с главным .cpp. Можно импортировать их из Arduino IDE или установить через менеджер библиотек. Не все ESP32-библиотеки совместимы с RP2040/RP2350; проверьте поддержку платформы перед сборкой.</p></section>
 <section class="docs-section" id="build-upload"><div class="docs-step">07 / РАБОТА С ПЛАТОЙ</div><h2>Проверить, собрать UF2 и загрузить</h2><p>«Проверить» анализирует проект. «Собрать» компилирует C++ и создаёт UF2. Для надёжной загрузки удерживайте BOOTSEL при подключении платы по USB: появится накопитель RPI-RP2 либо совместимый загрузчик RP2350. Нажмите «Загрузить» при наличии распознанного накопителя; для поддерживаемых плат возможен переход через COM-порт (1200 бод). Компилируйте строго под выбранное семейство. Экспериментальная загрузка LittleFS доступна из Pico Coder: установите mklittlefs и picotool, выберите схему flash/FS, пересоберите проект с ней и подключите плату в режиме BOOTSEL. Реальная прошивка ещё требует проверки на платах.</p><p class="docs-note">Подготовленный UF2 должен соответствовать чипу RP2040 или RP2350. ESP32 BIN не подходит.</p><p>Чтобы записать готовую прошивку, откройте «Прошивка .uf2», выберите файл и проверьте данные в окне подтверждения. Подключите одну совместимую плату в режиме BOOTSEL.</p></section>
 <section class="docs-section" id="micropython"><div class="docs-step">08 / MICROPYTHON</div><h2>MicroPython на Pico</h2><ol><li>Выберите точную модель платы: Pico, Pico W, Pico 2 или Pico 2 W. Откройте «Компоненты» → «MicroPython» и установите Python и mpremote. Скачайте UF2 для выбранной модели.</li><li>Подключите плату с зажатой BOOTSEL и запишите скачанный UF2 через раздел MicroPython. После перезагрузки обновите список портов и выберите COM-порт платы.</li><li>Создайте проект MicroPython и сохраните <code>main.py</code>. Нажмите «Запустить», чтобы проверить скрипт. Чтобы он стартовал после перезагрузки, скопируйте <code>main.py</code> на плату.</li><li>Зависимости проекта храните в <code>\lib</code>. В менеджере библиотек откройте вкладку <strong>MicroPython</strong>: там доступен поиск библиотек на GitHub с установкой в <code>\lib</code> проекта, а также ручное добавление файлов. Перед копированием проверьте список файлов и перенесите их в <code>\lib</code> на плате.</li></ol><p><a href="./examples/micropython/main.py" download>Скачать пример main.py</a></p></section>
-<section class="docs-section" id="troubleshooting"><div class="docs-step">09 / СОВЕТЫ</div><h2>Если что-то не получается</h2><p>Если компоненты не отображаются, обновите окно «Компоненты» и проверьте установку Arduino-Pico. При отсутствии BOOTSEL-накопителя проверьте USB-кабель с передачей данных, кнопку BOOTSEL и режим загрузки. Если не виден COM-порт, после прошивки дождитесь запуска приложения и обновите список портов.</p></section></div></div></main><footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="ru.html"><img alt="Pico Coder" class="footer-brand-logo" height="512" src="assets/picocoder-icon.png" width="512"/></a><div class="footer-copy"><p>Pico Coder — сфокусированная среда разработки</p><p class="docs-footer-meta">Документация · Pico Coder <span class="wver" data-doc-version>v1.1.0</span></p></div><div class="footer-links"><a href="ru.html">Главная</a><a href="#top">Наверх ↑</a></div></div></footer>
+<section class="docs-section" id="rust"><div class="docs-step">09 / RUST (BETA)</div><h2>Rust на Pico</h2>
+<p>В Pico Coder встроен режим <strong>Rust (beta)</strong>: Cargo-проекты для RP2040 и RP2350, сборка и прошивка без внешних IDE.</p>
+<ol>
+<li>Откройте <strong>«Компоненты» → «Rust»</strong> и установите <strong>rustup</strong>, <strong>Rust stable</strong> (rustc, cargo, rust-src) и <strong>Rust targets</strong> для RP2040/RP2350. Для прошивки также понадобится <strong>picotool</strong> из состава Arduino-Pico Core.</li>
+<li>В <strong>«Быстром старте»</strong> нажмите <strong>«Новый проект»</strong> и выберите язык <strong>Rust</strong> — Coder создаст <code>Cargo.toml</code>, <code>src/main.rs</code> (rp2040-hal / rp235x-hal), <code>memory.x</code>, <code>build.rs</code> и <code>.cargo/config.toml</code>.</li>
+<li>Нажмите <strong>«Проверить»</strong> (<code>cargo check --release</code>) или <strong>«Собрать»</strong> (<code>cargo build --release</code>).</li>
+<li>Подключите плату в режиме BOOTSEL и нажмите <strong>«Загрузить»</strong> — Coder преобразует ELF в UF2 через <code>picotool</code> и запишет его на плату.</li>
+</ol>
+<p>В <strong>«Менеджере библиотек»</strong> откройте вкладку <strong>Rust</strong>: там видны зависимости из <code>Cargo.toml</code>, доступен поиск крейтов на GitHub и добавление зависимости в <code>Cargo.toml</code>.</p>
+<p class="docs-muted">Режим Rust помечен как beta: проверяйте сборку и работу прошивки на своей плате.</p>
+</section>
+<section class="docs-section" id="troubleshooting"><div class="docs-step">10 / СОВЕТЫ</div><h2>Если что-то не получается</h2><p>Если компоненты не отображаются, обновите окно «Компоненты» и проверьте установку Arduino-Pico. При отсутствии BOOTSEL-накопителя проверьте USB-кабель с передачей данных, кнопку BOOTSEL и режим загрузки. Если не виден COM-порт, после прошивки дождитесь запуска приложения и обновите список портов.</p></section></div></div></main><footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="ru.html"><img alt="Pico Coder" class="footer-brand-logo" height="512" src="assets/picocoder-icon.png" width="512"/></a><div class="footer-copy"><p>Pico Coder — сфокусированная среда разработки</p><p class="docs-footer-meta">Документация · Pico Coder <span class="wver" data-doc-version>v1.1.0</span></p></div><div class="footer-links"><a href="ru.html">Главная</a><a href="#top">Наверх ↑</a></div></div></footer>
 <span id="site-total-visits" class="site-total-visits" data-counter-locale="ru" aria-label="Всего посещений сайта"></span>
 <script defer src="visit-counter.js?v=lang24h2"></script>
 </body></html>
