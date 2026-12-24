@@ -1,0 +1,44 @@
+{
+    "schema_version":  4,
+    "application":  "Pico Coder",
+    "status":  "passed",
+    "version":  "1.1.3",
+    "release_tag":  "v1.1.3",
+    "audit_session_utc":  "2026-12-24T07:38:11Z",
+    "audit_session_id":  "7ac59cc811c34f6b802f5dc068686492",
+    "filename":  "picocoder.exe",
+    "sha256":  "76d534c0210e5be1db146922f94089edeebaed546b4021a733e10ceafc5f9944",
+    "zip_filename":  "Pico-Coder-1.1.3.zip",
+    "zip_sha256":  "b3e7603c0948b452c4593f00b7506059cc18cec6c01913965ac85fd7419f7174",
+    "windows_authenticode":  {
+                                 "verified":  false,
+                                 "status":  "not_signed",
+                                 "signer":  null
+                             },
+    "updater_ed25519_verified":  true,
+    "scans":  {
+                  "microsoft_defender":  {
+                                             "exe":  {
+                                                         "filename":  "picocoder.exe",
+                                                         "sha256":  "76d534c0210e5be1db146922f94089edeebaed546b4021a733e10ceafc5f9944",
+                                                         "status":  "passed",
+                                                         "scan_utc":  "2026-12-24T07:38:17Z",
+                                                         "scan_started_utc":  "2026-12-24T07:38:14Z",
+                                                         "engine_version":  "1.1.26110.10",
+                                                         "signature_version":  "1.467.135.0",
+                                                         "exit_code":  0
+                                                     },
+                                             "zip":  {
+                                                         "filename":  "Pico-Coder-1.1.3.zip",
+                                                         "sha256":  "b3e7603c0948b452c4593f00b7506059cc18cec6c01913965ac85fd7419f7174",
+                                                         "status":  "passed",
+                                                         "scan_utc":  "2026-12-24T07:38:22Z",
+                                                         "scan_started_utc":  "2026-12-24T07:38:19Z",
+                                                         "engine_version":  "1.1.26110.10",
+                                                         "signature_version":  "1.467.135.0",
+                                                         "exit_code":  0
+                                                     }
+                                         }
+              },
+    "github_release":  "https://github.com/RAAMVZ/Pico-Coder/releases/tag/v1.1.3"
+}
