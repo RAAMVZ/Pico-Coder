@@ -29,10 +29,10 @@
 <meta content="https://raamvz.github.io/Pico-Coder/assets/social-preview.png" name="twitter:image"/>
 <link href="assets/favicon.png" rel="icon" type="image/png"/>
 <link href="assets/picocoder-icon.png" rel="apple-touch-icon"/>
-<link href="style.css?v=faq-modes-1" rel="stylesheet"/>
+<link href="style.css?v=faq-modes-2" rel="stylesheet"/>
 <script defer="" src="site-config.js?v=v1.1.3"></script>
 <script defer="" src="app.js?v=zip-download-1"></script>
-<script defer="" src="slide-navigation.js?v=faq-fit-3"></script>
+<script defer="" src="slide-navigation.js?v=faq-fit-4"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Pico Coder", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows", "url": "https://raamvz.github.io/Pico-Coder/ru.html", "image": "https://raamvz.github.io/Pico-Coder/assets/social-preview.png", "description": "Pico Coder — портативная среда разработки для Raspberry Pi Pico, Pico W, Pico 2 и плат RP2040/RP2350. Arduino C++, MicroPython (beta) и Rust (beta), сборка UF2, BOOTSEL и монитор порта.", "featureList": ["Arduino C++, MicroPython (beta) и Rust (beta)", "Импорт Arduino/PlatformIO", "Сборка UF2 для RP2040 и RP2350", "Загрузка через BOOTSEL", "Монитор порта и плоттер", "Локальные библиотеки проекта"], "softwareHelp": "https://github.com/RAAMVZ/Pico-Coder/releases", "isAccessibleForFree": true, "downloadUrl": "https://github.com/RAAMVZ/Pico-Coder/releases/latest", "inLanguage": "ru", "sameAs": ["https://github.com/RAAMVZ/Pico-Coder"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Можно ли работать без интернета?","acceptedAnswer":{"@type":"Answer","text":"Да, после установки компонентов и библиотек нужного режима: Arduino C++, MicroPython (beta) или Rust (beta). Первичная загрузка ядра Arduino-Pico, инструментов, прошивки MicroPython (beta) и компонентов Rust (beta) требует интернета; поиск новых библиотек и обновления тоже выполняются онлайн."}},{"@type":"Question","name":"Нужны ли Arduino IDE, PlatformIO или VS Code?","acceptedAnswer":{"@type":"Answer","text":"Нет. Pico Coder — самостоятельное Windows-приложение с тремя режимами: Arduino C++, MicroPython (beta) и Rust (beta). Импорт проектов Arduino IDE и PlatformIO доступен только в режиме Arduino C++; проекты MicroPython (beta) и Rust (beta) создаются прямо в Coder."}},{"@type":"Question","name":"Какие языки и режимы поддерживаются?","acceptedAnswer":{"@type":"Answer","text":"Arduino C++ (исходники .cpp и импорт .ino, сборка UF2 и экспериментальный LittleFS), MicroPython (beta) (скрипты main.py, запуск и копирование файлов на плату) и Rust (beta) (Cargo-проекты src/main.rs, cargo check/build и UF2 через picotool). Компоненты каждого режима устанавливаются в разделе «Компоненты»."}},{"@type":"Question","name":"Можно ли прошить готовую прошивку или файловую систему без исходников?","acceptedAnswer":{"@type":"Answer","text":"В Arduino C++ — да: готовый UF2 для RP2040/RP2350 записывается через BOOTSEL или COM-порт; экспериментальный LittleFS собирается после выбора схемы flash/FS. В MicroPython (beta) можно записать готовую прошивку UF2 и копировать файлы на плату. В Rust (beta) ELF преобразуется в UF2 через picotool; прошивка собирается из Cargo-проекта."}},{"@type":"Question","name":"Какие платы поддерживаются?","acceptedAnswer":{"@type":"Answer","text":"Pico, Pico W, Pico 2, Pico 2 W и совместимые платы RP2040/RP2350 — в режимах Arduino C++, MicroPython (beta) и Rust (beta). Доступность конкретной платы зависит от установленных компонентов и ядра Arduino-Pico."}},{"@type":"Question","name":"Как получить обновление?","acceptedAnswer":{"@type":"Answer","text":"Загрузи последний релиз на GitHub или используй проверку подписанных обновлений в приложении. Компоненты Arduino C++, MicroPython (beta) и Rust (beta) обновляются в разделе «Компоненты»."}}]}</script>
 
@@ -127,7 +127,7 @@
 </div>
 </section>
 <section aria-labelledby="libraries-title" class="section container libraries-section feed-stage" id="libraries">
-<div class="section-head"><div class="eyebrow">МЕНЕДЖЕР БИБЛИОТЕК</div><h2 id="libraries-title">Библиотеки и зависимости. <em>Под полным контролем.</em></h2><p>Управление библиотеками Arduino C++ в папке /libs каждого проекта; импорт библиотек Arduino IDE — только для Arduino C++.</p></div>
+<div class="section-head"><div class="eyebrow">МЕНЕДЖЕР БИБЛИОТЕК</div><h2 id="libraries-title">Библиотеки и зависимости. <em>Под полным контролем.</em></h2><p>Управление библиотеками Arduino C++ в папке \libs\ каждого проекта; импорт библиотек Arduino IDE — только для Arduino C++.</p></div>
 <div class="libraries-layout">
 <div class="libraries-spotlight">
 <div class="spotlight-top"><span class="spotlight-mark">📚</span><span class="spotlight-kicker">GITHUB + TREMA</span></div>
@@ -142,7 +142,7 @@
 <article class="library-line"><span aria-hidden="true" class="library-check">✓</span><div><h3>Автоматический анализ зависимостей</h3><p>Определяет нужные проекту библиотеки.</p></div></article>
 <article class="library-line"><span aria-hidden="true" class="library-check">✓</span><div><h3>Интеллектуальная очистка</h3><p>Удаляет неиспользуемые библиотеки после проверки или сборки.</p></div></article>
 <article class="library-line"><span aria-hidden="true" class="library-check">✓</span><div><h3>Библиотеки отдельно для каждого проекта</h3><p>Отдельный набор библиотек для каждого проекта.</p></div></article>
-<article class="library-line"><span aria-hidden="true" class="library-check">✓</span><div><h3>Библиотеки MicroPython (beta)</h3><p>Поиск библиотек MicroPython (beta) на GitHub и установка в /lib проекта.</p></div></article>
+<article class="library-line"><span aria-hidden="true" class="library-check">✓</span><div><h3>Библиотеки MicroPython (beta)</h3><p>Поиск библиотек MicroPython (beta) на GitHub и установка в \lib\ проекта.</p></div></article>
 </div>
 </div>
 </section>
