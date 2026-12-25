@@ -127,7 +127,7 @@ s
 <p>Pico Coder includes a <strong>Rust (beta)</strong> mode: Cargo projects for RP2040 and RP2350, builds and flashing without external IDEs.</p>
 <ol>
 <li>Open <strong>Components → Rust (beta)</strong> and install <strong>rustup</strong>, <strong>Rust stable</strong> (rustc, cargo, rust-src) and <strong>Rust targets</strong> for RP2040/RP2350. Flashing also requires <strong>picotool</strong> from the Arduino-Pico Core.</li>
-<li>In <strong>Quick Start</strong>, click <strong>New project</strong> and choose <strong>Rust (beta)</strong> as the language: Coder creates <code>Cargo.toml</code>, <code>src/main.rs</code> (rp2040-hal / rp235x-hal), <code>memory.x</code>, <code>build.rs</code> and <code>.cargo/config.toml</code>.</li>
+<li>In <strong>Quick Start</strong>, click <strong>New project</strong> and choose <strong>Rust (beta)</strong> as the language: Coder creates <code>Cargo.toml</code>, <code>src\main.rs</code> (rp2040-hal / rp235x-hal), <code>memory.x</code>, <code>build.rs</code> and <code>.cargo\config.toml</code>.</li>
 <li>Click <strong>Check</strong> (<code>cargo check --release</code>) or <strong>Build</strong> (<code>cargo build --release</code>).</li>
 <li>Connect the board in BOOTSEL mode and click <strong>Upload</strong>: Coder converts the ELF to UF2 with <code>picotool</code> and writes it to the board.</li>
 </ol>
