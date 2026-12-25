@@ -46,10 +46,10 @@
 <meta content="https://raamvz.github.io/Pico-Coder/assets/social-preview.png" name="twitter:image"/>
 <link href="assets/favicon.png" rel="icon" type="image/png"/>
 <link href="assets/picocoder-icon.png" rel="apple-touch-icon"/>
-<link href="style.css?v=faq-modes-1" rel="stylesheet"/>
+<link href="style.css?v=faq-modes-2" rel="stylesheet"/>
 <script defer="" src="site-config.js?v=v1.1.3"></script>
 <script defer="" src="app.js?v=zip-download-1"></script>
-<script defer="" src="slide-navigation.js?v=faq-fit-3"></script>
+<script defer="" src="slide-navigation.js?v=faq-fit-4"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Pico Coder", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows", "url": "https://raamvz.github.io/Pico-Coder/en.html", "image": "https://raamvz.github.io/Pico-Coder/assets/social-preview.png", "description": "Pico Coder is a portable Windows IDE for Raspberry Pi Pico, Pico W, Pico 2 and RP2040/RP2350 boards. Arduino C++, MicroPython (beta) and Rust (beta), UF2 builds, BOOTSEL upload and Serial Monitor.", "featureList": ["Arduino C++, MicroPython (beta) and Rust (beta)", "Arduino/PlatformIO import (Arduino C++)", "RP2040/RP2350 UF2 build", "BOOTSEL upload", "Serial Monitor and plotter", "Project-local libraries"], "softwareHelp": "https://github.com/RAAMVZ/Pico-Coder/releases", "isAccessibleForFree": true, "downloadUrl": "https://github.com/RAAMVZ/Pico-Coder/releases/latest", "inLanguage": "en", "sameAs": ["https://github.com/RAAMVZ/Pico-Coder"]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I work offline?","acceptedAnswer":{"@type":"Answer","text":"Yes, once the components and libraries for the chosen mode are installed: Arduino C++, MicroPython (beta) or Rust (beta). Initial downloads of the Arduino-Pico core, tools, MicroPython (beta) firmware and Rust (beta) components require internet; library search and updates also run online."}},{"@type":"Question","name":"Do I need Arduino IDE, PlatformIO or VS Code?","acceptedAnswer":{"@type":"Answer","text":"No. Pico Coder is a standalone Windows app with three modes: Arduino C++, MicroPython (beta) and Rust (beta). Arduino IDE and PlatformIO project import is available only in Arduino C++ mode; MicroPython (beta) and Rust (beta) projects are created directly in Coder."}},{"@type":"Question","name":"Which languages and modes are supported?","acceptedAnswer":{"@type":"Answer","text":"Arduino C++ (.cpp sources and .ino import, UF2 builds and experimental LittleFS), MicroPython (beta) (main.py scripts, running and copying files to the board) and Rust (beta) (Cargo projects with src/main.rs, cargo check/build and UF2 via picotool). Components for every mode are installed in Components."}},{"@type":"Question","name":"Can I flash a ready-made firmware or filesystem without source code?","acceptedAnswer":{"@type":"Answer","text":"In Arduino C++ — yes: a ready UF2 for RP2040/RP2350 is written via BOOTSEL or the COM port; experimental LittleFS is built after choosing the flash/FS layout. In MicroPython (beta) you can flash a ready UF2 firmware and copy files to the board. In Rust (beta), ELF is converted to UF2 via picotool; firmware is built from a Cargo project."}},{"@type":"Question","name":"Which boards are supported?","acceptedAnswer":{"@type":"Answer","text":"Pico, Pico W, Pico 2, Pico 2 W and compatible RP2040/RP2350 boards — in Arduino C++, MicroPython (beta) and Rust (beta) modes. Specific board availability depends on installed components and the Arduino-Pico core."}},{"@type":"Question","name":"Where can I find updates?","acceptedAnswer":{"@type":"Answer","text":"Download the latest GitHub Release or use the app’s signed-update check. Components for Arduino C++, MicroPython (beta) and Rust (beta) are updated in Components."}}]}</script>
 
@@ -136,7 +136,7 @@
 </div>
 </section>
 <section aria-labelledby="libraries-title" class="section container libraries-section feed-stage" id="libraries">
-<div class="section-head"><div class="eyebrow">LIBRARY MANAGER</div><h2 id="libraries-title">Libraries and dependencies. <em>Fully under control.</em></h2><p>Manage Arduino C++ libraries in each project’s /libs folder; Arduino IDE library import is Arduino C++ only.</p></div>
+<div class="section-head"><div class="eyebrow">LIBRARY MANAGER</div><h2 id="libraries-title">Libraries and dependencies. <em>Fully under control.</em></h2><p>Manage Arduino C++ libraries in each project’s \libs\ folder; Arduino IDE library import is Arduino C++ only.</p></div>
 <div class="libraries-layout">
 <div class="libraries-spotlight">
 <div class="spotlight-top"><span class="spotlight-mark">📚</span><span class="spotlight-kicker">LIBRARIES FROM GITHUB</span></div>
@@ -151,7 +151,7 @@
 <article class="library-line"><span aria-hidden="true" class="library-check">✓</span><div><h3>Automatic dependency analysis</h3><p>Detects which libraries are really required by the project.</p></div></article>
 <article class="library-line"><span aria-hidden="true" class="library-check">✓</span><div><h3>Smart cleanup</h3><p>Removes unused libraries after verify or build.</p></div></article>
 <article class="library-line"><span aria-hidden="true" class="library-check">✓</span><div><h3>Libraries kept per project</h3><p>Each project has its own separate library set.</p></div></article>
-<article class="library-line"><span aria-hidden="true" class="library-check">✓</span><div><h3>MicroPython (beta) libraries</h3><p>Search MicroPython (beta) libraries on GitHub and install them into the project /lib folder.</p></div></article>
+<article class="library-line"><span aria-hidden="true" class="library-check">✓</span><div><h3>MicroPython (beta) libraries</h3><p>Search MicroPython (beta) libraries on GitHub and install them into the project \lib\ folder.</p></div></article>
 </div>
 </div>
 </section>
