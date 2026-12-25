@@ -110,7 +110,7 @@ s
 <p>В Pico Coder встроен режим <strong>Rust (beta)</strong>: Cargo-проекты для RP2040 и RP2350, сборка и прошивка без внешних IDE.</p>
 <ol>
 <li>Откройте <strong>«Компоненты» → «Rust (beta)»</strong> и установите <strong>rustup</strong>, <strong>Rust stable</strong> (rustc, cargo, rust-src) и <strong>Rust targets</strong> для RP2040/RP2350. Для прошивки также понадобится <strong>picotool</strong> из состава Arduino-Pico Core.</li>
-<li>В <strong>«Быстром старте»</strong> нажмите <strong>«Новый проект»</strong> и выберите язык <strong>Rust (beta)</strong> — Coder создаст <code>Cargo.toml</code>, <code>src/main.rs</code> (rp2040-hal / rp235x-hal), <code>memory.x</code>, <code>build.rs</code> и <code>.cargo/config.toml</code>.</li>
+<li>В <strong>«Быстром старте»</strong> нажмите <strong>«Новый проект»</strong> и выберите язык <strong>Rust (beta)</strong> — Coder создаст <code>Cargo.toml</code>, <code>src\main.rs</code> (rp2040-hal / rp235x-hal), <code>memory.x</code>, <code>build.rs</code> и <code>.cargo\config.toml</code>.</li>
 <li>Нажмите <strong>«Проверить»</strong> (<code>cargo check --release</code>) или <strong>«Собрать»</strong> (<code>cargo build --release</code>).</li>
 <li>Подключите плату в режиме BOOTSEL и нажмите <strong>«Загрузить»</strong> — Coder преобразует ELF в UF2 через <code>picotool</code> и запишет его на плату.</li>
 </ol>
