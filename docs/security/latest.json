@@ -4,12 +4,12 @@
     "status":  "passed",
     "version":  "1.1.3",
     "release_tag":  "v1.1.3",
-    "audit_session_utc":  "2026-12-24T07:38:11Z",
-    "audit_session_id":  "7ac59cc811c34f6b802f5dc068686492",
+    "audit_session_utc":  "2026-12-25T07:01:06Z",
+    "audit_session_id":  "2a8918c5fa1640b5bbceaeec797a9bf1",
     "filename":  "picocoder.exe",
-    "sha256":  "76d534c0210e5be1db146922f94089edeebaed546b4021a733e10ceafc5f9944",
+    "sha256":  "b2846b2233b5c0ba8d9bbb237c90e89a62026a1525bf327afaff3cdd0d539017",
     "zip_filename":  "Pico-Coder-1.1.3.zip",
-    "zip_sha256":  "b3e7603c0948b452c4593f00b7506059cc18cec6c01913965ac85fd7419f7174",
+    "zip_sha256":  "5023e3777650fda723a09842a6e7af4bae7b667a4fad540d5765559fd42a76e2",
     "windows_authenticode":  {
                                  "verified":  false,
                                  "status":  "not_signed",
@@ -20,22 +20,22 @@
                   "microsoft_defender":  {
                                              "exe":  {
                                                          "filename":  "picocoder.exe",
-                                                         "sha256":  "76d534c0210e5be1db146922f94089edeebaed546b4021a733e10ceafc5f9944",
+                                                         "sha256":  "b2846b2233b5c0ba8d9bbb237c90e89a62026a1525bf327afaff3cdd0d539017",
                                                          "status":  "passed",
-                                                         "scan_utc":  "2026-12-24T07:38:17Z",
-                                                         "scan_started_utc":  "2026-12-24T07:38:14Z",
+                                                         "scan_utc":  "2026-12-25T07:01:19Z",
+                                                         "scan_started_utc":  "2026-12-25T07:01:14Z",
                                                          "engine_version":  "1.1.26110.10",
-                                                         "signature_version":  "1.467.135.0",
+                                                         "signature_version":  "1.467.149.0",
                                                          "exit_code":  0
                                                      },
                                              "zip":  {
                                                          "filename":  "Pico-Coder-1.1.3.zip",
-                                                         "sha256":  "b3e7603c0948b452c4593f00b7506059cc18cec6c01913965ac85fd7419f7174",
+                                                         "sha256":  "5023e3777650fda723a09842a6e7af4bae7b667a4fad540d5765559fd42a76e2",
                                                          "status":  "passed",
-                                                         "scan_utc":  "2026-12-24T07:38:22Z",
-                                                         "scan_started_utc":  "2026-12-24T07:38:19Z",
+                                                         "scan_utc":  "2026-12-25T07:01:31Z",
+                                                         "scan_started_utc":  "2026-12-25T07:01:25Z",
                                                          "engine_version":  "1.1.26110.10",
-                                                         "signature_version":  "1.467.135.0",
+                                                         "signature_version":  "1.467.149.0",
                                                          "exit_code":  0
                                                      }
                                          }
