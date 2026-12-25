@@ -1,0 +1,17 @@
+{
+    "schema_version":  1,
+    "verified":  true,
+    "release_tag":  "v1.1.4",
+    "audit_session_utc":  "2026-12-25T21:25:59Z",
+    "audit_session_id":  "9d3846cfe21447f69a3f56786e3bc6b9",
+    "verification_completed_utc":  "2026-12-25T21:33:56Z",
+    "filename":  "picocoder.exe",
+    "sha256":  "0c23bfac32c387f2f9f7c98bd779e5c66cc5767acde3486a2ddad4eafd0009c5",
+    "zip_filename":  "Pico-Coder-1.1.4.zip",
+    "zip_sha256":  "541adba83e7e230b56d80c5e0090fa85422c6b31fb50a4d5b7ede44cf53722f0",
+    "workflow":  "RAAMVZ/Pico-Coder/.github/workflows/pico-coder-release-attestation.yml",
+    "workflow_run_url":  "https://github.com/RAAMVZ/Pico-Coder/actions/runs/51851137409",
+    "bundle_url":  "https://github.com/RAAMVZ/Pico-Coder/releases/download/v1.1.4/Pico-Coder-v1.1.4.sigstore.json",
+    "github_release":  "https://github.com/RAAMVZ/Pico-Coder/releases/tag/v1.1.4",
+    "scope":  "Released EXE and ZIP file digests; not a GitHub source build or malware-free certification."
+}
