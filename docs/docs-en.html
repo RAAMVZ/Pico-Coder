@@ -72,8 +72,6 @@
 <div class="docs-notice"><strong>We recommend downloading the ZIP archive containing the <code>Pico Coder</code> folder.</strong> On the <a href="https://github.com/RAAMVZ/Pico-Coder/releases/latest">latest GitHub release page</a>, choose the ZIP file. The separate <code>.exe</code> release asset is intended for automatic updates. Never run the app directly from the archive or a temporary directory: components, caches, projects, and settings need a permanent writable folder.</div>
 <ol><li>Open the <a href="https://github.com/RAAMVZ/Pico-Coder/releases/latest">latest Pico Coder release</a> and download the <strong>ZIP archive</strong>.</li><li>Create a permanent parent folder, such as <code>C:\Dev</code>, preferably outside OneDrive.</li><li>Extract the complete <strong><code>Pico Coder</code> folder</strong> from the ZIP into it. The app will be at <code>C:\Dev\Pico Coder</code>.</li><li>Run <code>picocoder.exe</code> from that folder. Keep the entire working directory together; the standalone EXE release asset is reserved for the automatic update workflow.</li></ol>
 <pre class="docs-tree"><code>C:\Dev\Pico Coder
-├── picocoder.exe
-├── \runtime          (components)
 ├── \Projects
 │   └── \Pico_Smart_Monitor   ← bundled example is already in Projects
 │       ├── \libs
@@ -83,7 +81,9 @@
 │       ├── SerialDashboard.h / SerialDashboard.cpp
 │       ├── SettingsStore.h / SettingsStore.cpp
 │       └── picocoder.ini
-└── \runtime\pico\build-cache</code></pre>
+├── \runtime          (components)
+├── \runtime\pico\build-cache
+└── picocoder.exe</code></pre>
 <h3 id="shared-projects">Shared projects folder for multiple PCs</h3>
 <p>In your local app, open <strong>Quick Start → Set Projects folder</strong>. Select the <code>Projects</code> folder on a network share or in a synced cloud folder, for example <code>\\Computer\Pico Coder\Projects</code>. The app verifies that project folders contain <code>picocoder.ini</code> and checks write access. The remote app copy can stay closed.</p>
 <p>Editing requires write access. For cloud folders, your sync client transfers changes between computers, and builds run locally.</p>
