@@ -92,7 +92,7 @@
 <div class="docs-mode-divider" id="mode-arduino"><span class="docs-mode-kicker">Mode 01</span><h2>Arduino C++</h2><p>Coder projects, Arduino IDE and PlatformIO imports (Arduino C++ only), libraries and UF2 builds.</p></div>
 <section class="docs-section" id="coder-project"><div class="docs-step">03 / ARDUINO C++ · NATIVE PROJECT</div><h2>Open a native Pico Coder example</h2>
 <p>The <strong>Pico_Smart_Monitor</strong> example is the Pico adaptation of <code>ESP32_Smart_Monitor</code>. Its eight source files sample ADC GPIO26 with exponential filtering, print readings to USB Serial, return a JSON status snapshot when you send <code>s</code>, and blink the on-board LED as a heartbeat. In this demo the logging flag is kept in RAM. The project relies only on the built-in Arduino-Pico core and needs no external libraries.</p>
-<pre class="docs-tree"><code>\Pico_Smart_Monitor
+<pre class="docs-tree"><code>\Pico Coder\Projects\Pico_Smart_Monitor
 ├── \libs                ← project-local libraries
 ├── Pico_Smart_Monitor.cpp
 ├── AppConfig.h
@@ -103,8 +103,8 @@
 ├── SettingsStore.h
 ├── SettingsStore.cpp
 ├── picocoder.ini        ← project configuration
-└── README_RU_EN.txt</code></pre><p class="docs-muted">Coder creates the project folder and \libs, but not \src or \include. The source and header files in this example sit directly in the project root. On first launch the example is already placed in <code>\Projects\Pico_Smart_Monitor</code>.</p>
-<ol><li>If the example is missing from <code>Projects</code>, <a download="" href="assets/Pico_Smart_Monitor_Coder.zip">download the native Pico Coder project ↓</a> and extract <code>Pico_Smart_Monitor</code> into <code>C:\Dev\Pico Coder\Projects</code>.</li><li>In Coder, choose <strong>Open → Open project</strong> and select <code>Pico_Smart_Monitor</code>.</li><li>The board list defaults to <strong>Raspberry Pi Pico</strong>; the example also works on Pico W, Pico 2 and Pico 2 W — select your board if needed. Choose <strong>Check</strong> or <strong>Build</strong>.</li></ol>
+└── README_RU_EN.txt</code></pre><p class="docs-muted">Coder creates the project folder and \libs, but not \src or \include. The source and header files in this example sit directly in the project root. On first launch the example is already placed in <code>\Pico Coder\Projects\Pico_Smart_Monitor</code>.</p>
+<ol><li>If the example is missing from <code>\Pico Coder\Projects</code>, <a download="" href="assets/Pico_Smart_Monitor_Coder.zip">download the native Pico Coder project ↓</a> and extract <code>Pico_Smart_Monitor</code> into <code>C:\Dev\Pico Coder\Projects</code>.</li><li>In Coder, choose <strong>Open → Open project</strong> and select <code>Pico_Smart_Monitor</code>.</li><li>The board list defaults to <strong>Raspberry Pi Pico</strong>; the example also works on Pico W, Pico 2 and Pico 2 W — select your board if needed. Choose <strong>Check</strong> or <strong>Build</strong>.</li></ol>
 <div class="docs-note">The example uses ADC input <code>GPIO26</code> (ADC0), available on Pico, Pico W, Pico 2 and Pico 2 W. <code>LED_BUILTIN</code> is provided by Arduino-Pico for the selected board. The example has been verified by building a UF2 in Pico Coder; verify runtime behavior on your own board.</div>
 <h3>Expected Serial Monitor output (115200 baud)</h3>
 <p>The firmware prints a ready message on startup, then every 250 ms it prints the measured ADC voltage and the exponentially filtered average. Send <code>s</code> in Serial Monitor to get the JSON status snapshot (the Pico counterpart of <code>/api/status</code> from the ESP32 version):</p>
