@@ -46,7 +46,7 @@ No VS Code or plugins required.
 3. Open **Components** and install the Arduino-Pico core and tools for Arduino C++, Python, mpremote and firmware for MicroPython (beta), or Rust components (rustup, Rust stable, targets, picotool) for Rust (beta).
 4. Create or import an Arduino C++ project, or create a MicroPython (beta)/Rust (beta) project, select your Pico board, then build and flash firmware (including Rust ELF → UF2 via picotool) or transfer MicroPython files.
 
-On first launch, the ready-to-build **Pico_Smart_Monitor** example is copied into `Projects\Pico_Smart_Monitor`.
+On first launch, the ready-to-build **Pico_Smart_Monitor** example is copied into `\Pico Coder\Projects\Pico_Smart_Monitor`.
 
 Want to try another sample?
 [Pico Smart Monitor](docs/assets/Pico_Smart_Monitor_Coder.zip) ·
