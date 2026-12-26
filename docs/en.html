@@ -46,7 +46,7 @@
 <meta content="https://raamvz.github.io/Pico-Coder/assets/social-preview.png" name="twitter:image"/>
 <link href="assets/favicon.png" rel="icon" type="image/png"/>
 <link href="assets/picocoder-icon.png" rel="apple-touch-icon"/>
-<link href="style.css?v=mobile-brand-align-1" rel="stylesheet"/>
+<link href="style.css?v=site-fixes-1" rel="stylesheet"/>
 <script defer="" src="site-config.js?v=v1.1.4"></script>
 <script defer="" src="app.js?v=zip-download-1"></script>
 <script defer="" src="slide-navigation.js?v=faq-fit-5"></script>
@@ -182,10 +182,10 @@
 <div aria-hidden="true" class="flash-panel-lines"></div>
 <div class="flash-cards">
 <article class="flash-card"><div class="file-emblem"><svg aria-hidden="true" fill="none" height="54" viewbox="0 0 48 54" width="48"><path d="M7 3h22l12 12v35H7z" stroke="currentColor" stroke-width="1.5"></path><path d="M29 3v13h12" stroke="currentColor" stroke-width="1.5"></path></svg><span>.UF2</span></div><div><span class="flash-number">01 — ARDUINO C++</span><h3>Flash Arduino C++</h3><p>Build a UF2 or pick a ready-made file and write it through BOOTSEL or the COM port.</p></div></article>
-<article class="flash-card"><div class="file-emblem blue-file"><svg aria-hidden="true" fill="none" height="54" viewbox="0 0 48 54" width="48"><path d="M7 3h22l12 12v35H7z" stroke="currentColor" stroke-width="1.5"></path><path d="M29 3v13h12" stroke="currentColor" stroke-width="1.5"></path></svg><span>PY</span></div><div><span class="flash-number">02 — MICROPYTHON (BETA)</span><h3>Flash MicroPython (beta)</h3><p>Write MicroPython firmware and copy main.py and project files to the board.</p></div></article>
+<article class="flash-card"><div class="file-emblem blue-file"><svg aria-hidden="true" fill="none" height="54" viewbox="0 0 48 54" width="48"><path d="M7 3h22l12 12v35H7z" stroke="currentColor" stroke-width="1.5"></path><path d="M29 3v13h12" stroke="currentColor" stroke-width="1.5"></path></svg><span>PY</span></div><div><span class="flash-number">02 — MICROPYTHON (BETA)</span><h3>Flash MicroPython (beta)</h3><p>Flash a board-specific UF2 via BOOTSEL and copy main.py and project files via mpremote.</p></div></article>
 <article class="flash-card"><div class="file-emblem rust-file"><svg aria-hidden="true" fill="none" height="54" viewbox="0 0 48 54" width="48"><path d="M7 3h22l12 12v35H7z" stroke="currentColor" stroke-width="1.5"></path><path d="M29 3v13h12" stroke="currentColor" stroke-width="1.5"></path></svg><span>RS</span></div><div><span class="flash-number">03 — RUST (BETA)</span><h3>Flash Rust (beta)</h3><p>The ELF is converted to UF2 with picotool and written in BOOTSEL mode.</p></div></article>
 </div>
-<div class="flash-bottom"><span>ⓘ The UF2 must match RP2040 or RP2350. LittleFS is experimental; MicroPython (beta) supports firmware and file copy, while Rust (beta) uses UF2 via picotool.</span><a href="docs-en.html#build-upload">Read the upload guide</a></div>
+<div class="flash-bottom"><span>ⓘ The UF2 must match RP2040 or RP2350. LittleFS is experimental; MicroPython (beta) flashes a board-specific UF2 via BOOTSEL and copies files via mpremote, while Rust (beta) uses UF2 via picotool.</span><a href="docs-en.html#build-upload">Read the upload guide</a></div>
 </div>
 </section>
 <section class="section container stance-section feed-stage" id="standalone">
