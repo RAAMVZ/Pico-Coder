@@ -55,8 +55,6 @@
 <div class="docs-notice"><strong>Рекомендуем скачивать ZIP-архив с папкой <code>Pico Coder</code> внутри.</strong> На <a href="https://github.com/RAAMVZ/Pico-Coder/releases/latest">странице последнего релиза GitHub</a> выбирайте именно ZIP. Отдельный файл <code>.exe</code> в списке релиза предназначен для автоматического обновления. Не запускайте программу прямо из архива или временной папки: компоненты, кэш, настройки и проекты требуют постоянной папки с правом записи.</div>
 <ol><li>Откройте <a href="https://github.com/RAAMVZ/Pico-Coder/releases/latest">последний релиз Pico Coder</a> и скачайте <strong>ZIP-архив</strong>.</li><li>Создайте постоянный каталог для программ, например <code>C:\Dev</code> (желательно без кириллицы и OneDrive).</li><li>Распакуйте из ZIP <strong>папку <code>Pico Coder</code> целиком</strong>. В результате получится <code>C:\Dev\Pico Coder</code>.</li><li>Запускайте <code>picocoder.exe</code> из этой папки. Сохраняйте каталог целиком при дальнейшей работе; отдельный EXE из GitHub Releases используйте только по назначению механизма автообновления.</li></ol>
 <pre class="docs-tree"><code>C:\Dev\Pico Coder
-├── picocoder.exe
-├── \runtime          (компоненты)
 ├── \Projects
 │   └── \Pico_Smart_Monitor   ← пример уже лежит в Projects
 │       ├── \libs
@@ -66,7 +64,9 @@
 │       ├── SerialDashboard.h / SerialDashboard.cpp
 │       ├── SettingsStore.h / SettingsStore.cpp
 │       └── picocoder.ini
-└── \runtime\pico\build-cache</code></pre>
+├── \runtime          (компоненты)
+├── \runtime\pico\build-cache
+└── picocoder.exe</code></pre>
 <h3 id="shared-projects">Общая папка проектов для нескольких ПК</h3>
 <p>В локальной программе откройте <strong>«Быстрый старт» → «Задать папку проектов»</strong>. Выберите папку <code>Projects</code> на сетевом ресурсе или в синхронизируемом облаке, например <code>\\Компьютер\Pico Coder\Projects</code>. Программа проверит, что в папках проектов есть файл <code>picocoder.ini</code>, и проверит доступ на запись. Удалённая копия программы может оставаться закрытой.</p>
 <p>Для редактирования нужен доступ на запись. При работе с облачной папкой клиент синхронизации передаёт изменения между компьютерами, а сборка выполняется локально.</p>
