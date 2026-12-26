@@ -29,7 +29,7 @@
 <meta content="https://raamvz.github.io/Pico-Coder/assets/social-preview.png" name="twitter:image"/>
 <link href="assets/favicon.png" rel="icon" type="image/png"/>
 <link href="assets/picocoder-icon.png" rel="apple-touch-icon"/>
-<link href="style.css?v=mobile-brand-align-1" rel="stylesheet"/>
+<link href="style.css?v=site-fixes-1" rel="stylesheet"/>
 <script defer="" src="site-config.js?v=v1.1.4"></script>
 <script defer="" src="app.js?v=zip-download-1"></script>
 <script defer="" src="slide-navigation.js?v=faq-fit-5"></script>
@@ -165,10 +165,10 @@
 <div aria-hidden="true" class="flash-panel-lines"></div>
 <div class="flash-cards">
 <article class="flash-card"><div class="file-emblem"><svg aria-hidden="true" fill="none" height="54" viewbox="0 0 48 54" width="48"><path d="M7 3h22l12 12v35H7z" stroke="currentColor" stroke-width="1.5"></path><path d="M29 3v13h12" stroke="currentColor" stroke-width="1.5"></path></svg><span>.UF2</span></div><div><span class="flash-number">01 — ARDUINO C++</span><h3>Прошивка Arduino C++</h3><p>Собери UF2 или выбери готовый файл и запиши его через BOOTSEL или COM-порт.</p></div></article>
-<article class="flash-card"><div class="file-emblem blue-file"><svg aria-hidden="true" fill="none" height="54" viewbox="0 0 48 54" width="48"><path d="M7 3h22l12 12v35H7z" stroke="currentColor" stroke-width="1.5"></path><path d="M29 3v13h12" stroke="currentColor" stroke-width="1.5"></path></svg><span>PY</span></div><div><span class="flash-number">02 — MICROPYTHON (BETA)</span><h3>Прошивка MicroPython (beta)</h3><p>Запиши прошивку MicroPython и копируй main.py и файлы проекта на плату.</p></div></article>
+<article class="flash-card"><div class="file-emblem blue-file"><svg aria-hidden="true" fill="none" height="54" viewbox="0 0 48 54" width="48"><path d="M7 3h22l12 12v35H7z" stroke="currentColor" stroke-width="1.5"></path><path d="M29 3v13h12" stroke="currentColor" stroke-width="1.5"></path></svg><span>PY</span></div><div><span class="flash-number">02 — MICROPYTHON (BETA)</span><h3>Прошивка MicroPython (beta)</h3><p>Запиши готовый UF2 для своей платы через BOOTSEL и копируй main.py и файлы проекта через mpremote.</p></div></article>
 <article class="flash-card"><div class="file-emblem rust-file"><svg aria-hidden="true" fill="none" height="54" viewbox="0 0 48 54" width="48"><path d="M7 3h22l12 12v35H7z" stroke="currentColor" stroke-width="1.5"></path><path d="M29 3v13h12" stroke="currentColor" stroke-width="1.5"></path></svg><span>RS</span></div><div><span class="flash-number">03 — RUST (BETA)</span><h3>Прошивка Rust (beta)</h3><p>ELF преобразуется в UF2 через picotool и записывается в режиме BOOTSEL.</p></div></article>
 </div>
-<div class="flash-bottom"><span>ⓘ UF2 должен соответствовать RP2040 либо RP2350. LittleFS доступен в экспериментальном режиме; для MicroPython (beta) — прошивка и файлы, для Rust (beta) — UF2 через picotool.</span><a href="docs-ru.html#build-upload">Инструкция по прошивке</a></div>
+<div class="flash-bottom"><span>ⓘ UF2 должен соответствовать RP2040 либо RP2350. LittleFS доступен в экспериментальном режиме; для MicroPython (beta) — UF2 для платы через BOOTSEL и файлы через mpremote, для Rust (beta) — UF2 через picotool.</span><a href="docs-ru.html#build-upload">Инструкция по прошивке</a></div>
 </div>
 </section>
 <section class="section container stance-section feed-stage" id="standalone">
