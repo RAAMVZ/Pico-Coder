@@ -75,7 +75,7 @@
 <div class="docs-mode-divider" id="mode-arduino"><span class="docs-mode-kicker">Режим 01</span><h2>Arduino C++</h2><p>Проекты Coder, импорт Arduino IDE и PlatformIO (только для Arduino C++), библиотеки и сборка UF2.</p></div>
 <section class="docs-section" id="coder-project"><div class="docs-step">03 / ARDUINO C++ · ПРОЕКТ CODER</div><h2>Готовый проект Pico Coder</h2>
 <p>Демонстрационный <strong>Pico_Smart_Monitor</strong> — Pico-адаптация примера <code>ESP32_Smart_Monitor</code> с восемью исходными файлами: чтение ADC GPIO26 со сглаживанием, вывод в USB Serial, JSON-статус по команде <code>s</code> и мигание встроенного светодиода. Настройки журналирования в этой демо-версии хранятся в RAM. Проект использует только встроенное ядро Arduino-Pico и не требует внешних библиотек.</p>
-<pre class="docs-tree"><code>\Pico_Smart_Monitor
+<pre class="docs-tree"><code>\Pico Coder\Projects\Pico_Smart_Monitor
 ├── \libs                ← библиотеки проекта
 ├── Pico_Smart_Monitor.cpp
 ├── AppConfig.h
@@ -86,8 +86,8 @@
 ├── SettingsStore.h
 ├── SettingsStore.cpp
 ├── picocoder.ini        ← настройки проекта
-└── README_RU_EN.txt</code></pre><p class="docs-muted">Coder создаёт папку проекта и каталог \libs, но не создаёт \src и \include. Исходники и заголовки в этом примере лежат в корне проекта. При первом запуске пример уже находится в <code>\Projects\Pico_Smart_Monitor</code>.</p>
-<ol><li>Если примера нет в <code>Projects</code>, <a download="" href="assets/Pico_Smart_Monitor_Coder.zip">скачайте проект в формате Pico Coder ↓</a> и распакуйте папку <code>Pico_Smart_Monitor</code> в <code>C:\Dev\Pico Coder\Projects</code>.</li><li>В Coder выберите <strong>«Открыть» → «Открыть проект»</strong> и откройте <code>Pico_Smart_Monitor</code>.</li><li>В списке плат выбран <strong>Raspberry Pi Pico</strong>; пример подходит и для Pico W, Pico 2, Pico 2 W — при необходимости выберите свою плату. Нажмите <strong>«Проверить»</strong> или <strong>«Собрать»</strong>.</li></ol>
+└── README_RU_EN.txt</code></pre><p class="docs-muted">Coder создаёт папку проекта и каталог \libs, но не создаёт \src и \include. Исходники и заголовки в этом примере лежат в корне проекта. При первом запуске пример уже находится в <code>\Pico Coder\Projects\Pico_Smart_Monitor</code>.</p>
+<ol><li>Если примера нет в <code>\Pico Coder\Projects</code>, <a download="" href="assets/Pico_Smart_Monitor_Coder.zip">скачайте проект в формате Pico Coder ↓</a> и распакуйте папку <code>Pico_Smart_Monitor</code> в <code>C:\Dev\Pico Coder\Projects</code>.</li><li>В Coder выберите <strong>«Открыть» → «Открыть проект»</strong> и откройте <code>Pico_Smart_Monitor</code>.</li><li>В списке плат выбран <strong>Raspberry Pi Pico</strong>; пример подходит и для Pico W, Pico 2, Pico 2 W — при необходимости выберите свою плату. Нажмите <strong>«Проверить»</strong> или <strong>«Собрать»</strong>.</li></ol>
 <div class="docs-note">В примере используется вход ADC <code>GPIO26</code> (ADC0), доступный на Pico, Pico W, Pico 2 и Pico 2 W. Светодиод <code>LED_BUILTIN</code> определяется выбранной платой. Пример проверен сборкой UF2 в Pico Coder; проверьте его работу на своей плате.</div>
 <h3>Что выводит монитор порта (115200 бод)</h3>
 <p>После запуска прошивка печатает сообщение о готовности. Далее примерно каждые 250 мс выводятся измеренное напряжение ADC и сглаженное значение. Отправьте в монитор порта команду <code>s</code>, чтобы получить JSON-статус (аналог <code>/api/status</code> из ESP32-версии):</p>
