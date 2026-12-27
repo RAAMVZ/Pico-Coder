@@ -1,24 +1,25 @@
 // Publishing script updates this repository field to the GitHub account actually in use.
 // Do not put credentials, tokens, or signing keys here: all website files are public.
-window.ESP32_SITE_CONFIG = Object.freeze({
+window.PICO_SITE_CONFIG = Object.freeze({
   repository: 'RAAMVZ/Pico-Coder',
   // Updated by the website publisher after a stable GitHub Release is published.
   // Offline fallback prevents a temporary GitHub API error from hiding the version.
-  publishedVersion: 'v1.1.5',
-  documentationVersion: '1.1.2'
+  publishedVersion: 'v1.1.5'
 });
+// Backward compatibility for older Pico Coder scripts that still read ESP32_SITE_CONFIG.
+window.ESP32_SITE_CONFIG = window.PICO_SITE_CONFIG;
 
 /* Resolve the displayed release version from the latest GitHub release.
  * GitHub API is the primary source; Shields.io is a CORS-friendly fallback when
  * the anonymous API limit is exhausted. The bundled version is only a last resort. */
 (() => {
-  const cfg = window.ESP32_SITE_CONFIG || {};
+  const cfg = window.PICO_SITE_CONFIG || window.ESP32_SITE_CONFIG || {};
   const repo = String(cfg.repository || 'RAAMVZ/Pico-Coder').trim();
   const valid = v => {
     const s = String(v || '').trim();
     return /^v?\d+\.\d+\.\d+(?:[-+][\w.-]+)?$/.test(s) ? (s.startsWith('v') ? s : 'v' + s) : '';
   };
-  const fallback = valid(cfg.publishedVersion) || 'v1.1.2';
+  const fallback = valid(cfg.publishedVersion) || 'v1.1.5';
   let memo = '';
   const get = async (url, pick) => {
     const controller = typeof AbortController === 'function' ? new AbortController() : null;
