@@ -1,12 +1,14 @@
 /* Current release number for RU/EN documentation.
- * Resolved from the latest GitHub release (GitHub API, then Shields.io fallback);
- * the static badge / publication-time fallback stays visible until it resolves.
+ * The publication-time version from site-config.js (updated by the website publisher)
+ * is shown immediately, then refined from the latest GitHub release (GitHub API,
+ * then Shields.io fallback). If both network sources fail, the published version
+ * from site-config.js stays visible instead of a stale hard-coded badge.
  */
 (() => {
   'use strict';
   const nodes = [...document.querySelectorAll('[data-doc-version]')];
   if (!nodes.length) return;
-  const settings = window.ESP32_SITE_CONFIG || {};
+  const settings = window.PICO_SITE_CONFIG || window.ESP32_SITE_CONFIG || {};
   const validVersion = /^v?\d+\.\d+\.\d+(?:[-+][\w.-]+)?$/;
   const normalized = v => {
     const s = String(v || '').trim();
@@ -14,10 +16,10 @@
   };
   const render = version => nodes.forEach(el => { el.textContent = version; });
   const staticFallback = nodes.map(el => normalized(el.textContent)).find(Boolean);
-  const fallback = normalized(settings.publishedVersion) || normalized(settings.documentationVersion) || staticFallback || 'v1.1.2';
-  // Only fill empty placeholders immediately; real pages keep their static text
-  // until the live GitHub release check completes (so a stale config cannot flash).
-  if (nodes.some(el => !normalized(el.textContent))) render(staticFallback || fallback);
+  const fallback = normalized(settings.publishedVersion) || normalized(settings.documentationVersion) || staticFallback || 'v1.1.5';
+  // The publisher-maintained config is the last confirmed version: show it at once,
+  // even when GitHub API rate limits or Shields.io are unavailable.
+  render(fallback);
 
   const repo = String(settings.repository || 'RAAMVZ/Pico-Coder');
   if (!/^[A-Za-z0-9-]{1,39}\/[A-Za-z0-9_.-]{1,100}$/.test(repo)) return;
@@ -34,6 +36,5 @@
     let live = await get(`https://api.github.com/repos/${repo}/releases/latest`, d => d && d.tag_name);
     if (!live) live = await get(`https://img.shields.io/github/v/release/${repo}.json?cacheBust=${Date.now()}`, d => d && (d.value || d.message));
     if (live) render(live);
-    else if (!staticFallback) render(fallback);
   })();
 })();
