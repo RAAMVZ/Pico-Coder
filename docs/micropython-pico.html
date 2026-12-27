@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>MicroPython на Raspberry Pi Pico: прошивка UF2 и IDE | Pico Coder</title>
+<meta name="description" content="Как начать с MicroPython на Raspberry Pi Pico и Pico W: установить UF2 через BOOTSEL, писать main.py, запускать и копировать файлы на плату в Pico Coder (beta)."/>
+<meta content="index,follow,max-image-preview:large" name="robots"/>
+<meta content="#080d16" name="theme-color"/>
+<link href="https://raamvz.github.io/Pico-Coder/micropython-pico.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Pico Coder" property="og:site_name"/>
+<meta content="ru_RU" property="og:locale"/>
+<meta property="og:title" content="MicroPython на Raspberry Pi Pico: прошивка UF2 и IDE | Pico Coder"/>
+<meta property="og:description" content="Как начать с MicroPython на Raspberry Pi Pico и Pico W: установить UF2 через BOOTSEL, писать main.py, запускать и копировать файлы на плату в Pico Coder (beta)."/>
+<meta property="og:url" content="https://raamvz.github.io/Pico-Coder/micropython-pico.html"/>
+<meta content="https://raamvz.github.io/Pico-Coder/assets/social-preview.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="MicroPython на Raspberry Pi Pico: прошивка UF2 и IDE | Pico Coder"/>
+<meta name="twitter:description" content="Как начать с MicroPython на Raspberry Pi Pico и Pico W: установить UF2 через BOOTSEL, писать main.py, запускать и копировать файлы на плату в Pico Coder (beta)."/>
+<meta name="twitter:image" content="https://raamvz.github.io/Pico-Coder/assets/social-preview.png"/>
+<link rel="icon" href="assets/favicon.png" type="image/x-icon">
+<link rel="apple-touch-icon" href="assets/picocoder-icon.png?v=117-cutout">
+<link href="style.css?v=seo-pages-1" rel="stylesheet"/>
+<script defer src="site-config.js?v=v1.1.5"></script>
+<script defer src="download-zip.js?v=seo-pages-1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://raamvz.github.io/Pico-Coder/ru.html"},{"@type":"ListItem","position":2,"name":"MicroPython на Pico","item":"https://raamvz.github.io/Pico-Coder/micropython-pico.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"MicroPython на Raspberry Pi Pico: прошивка UF2 и IDE | Pico Coder","description":"Как начать с MicroPython на Raspberry Pi Pico и Pico W: установить UF2 через BOOTSEL, писать main.py, запускать и копировать файлы на плату в Pico Coder (beta).","inLanguage":"ru","mainEntityOfPage":"https://raamvz.github.io/Pico-Coder/micropython-pico.html","datePublished":"2026-12-27","dateModified":"2026-12-27","author":{"@type":"Organization","name":"RAAMVZ","url":"https://github.com/RAAMVZ"},"publisher":{"@type":"Organization","name":"RAAMVZ","url":"https://github.com/RAAMVZ"},"image":"https://raamvz.github.io/Pico-Coder/assets/social-preview.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Чем MicroPython отличается от Arduino C++ на Pico?","acceptedAnswer":{"@type":"Answer","text":"MicroPython — интерпретируемый Python, который исполняется прошивкой MicroPython прямо на плате; скрипты не компилируются в UF2. Arduino C++ компилируется в UF2 в Pico Coder. Для MicroPython сначала записывается UF2-прошивка MicroPython, затем на плату копируются .py файлы."}},{"@type":"Question","name":"Нужны ли Python и mpremote на компьютере?","acceptedAnswer":{"@type":"Answer","text":"Pico Coder предлагает установить портативные Python и mpremote в разделе «Компоненты» → «MicroPython (beta)». На других системах mpremote можно установить в PATH."}},{"@type":"Question","name":"Почему для Pico W и Pico 2 W нужна отдельная прошивка?","acceptedAnswer":{"@type":"Answer","text":"У этих плат другой чип и/или Wi-Fi-модуль, поэтому образ MicroPython должен соответствовать точной модели. В Pico Coder выбирайте Pico W или Pico 2 W, а не обычный Pico."}},{"@type":"Question","name":"Можно ли запускать main.py без копирования на плату?","acceptedAnswer":{"@type":"Answer","text":"Кнопка «Запустить» выполняет скрипт на плате, но для автоматического старта после перезагрузки файл должен быть сохранён на плате как main.py."}},{"@type":"Question","name":"Режим MicroPython стабильный?","acceptedAnswer":{"@type":"Answer","text":"Он помечен как beta. Базовые сценарии — установка UF2, проверка синтаксиса, запуск и копирование файлов — доступны, но результаты стоит проверять на конкретной плате и прошивке."}}]}</script>
+</head>
+<body id="top">
+<div aria-hidden="true" class="ambient ambient-a"></div><div aria-hidden="true" class="ambient ambient-b"></div>
+<header class="site-header docs-header"><div class="container header-inner">
+<a aria-label="ESP32 Coder" class="brand-partner" href="https://raamvz.github.io/ESP32-Coder/"><img alt="ESP32 Coder" decoding="async" height="538" src="assets/esp32coder-logo.png" width="1881"/></a><a aria-label="Pico Coder" aria-current="page" class="brand is-current" href="ru.html"><img alt="Pico Coder" class="brand-logo-full" height="538" src="assets/picocoder-logo-black.png" width="1881"/></a><a aria-label="AVR Coder" class="brand-partner" href="https://raamvz.github.io/AVR-Coder/"><img alt="AVR Coder" decoding="async" height="538" src="assets/avrcoder-logo-black.png" width="1641"/></a>
+<nav aria-label="Навигация" class="main-nav docs-top-nav"><a href="ru.html">Главная</a><a href="docs-ru.html">Документация</a><a href="ru.html#articles">Статьи</a></nav>
+<a class="nav-download" href="https://github.com/RAAMVZ/Pico-Coder/releases/latest" data-download-zip="">Скачать ↗</a>
+</div></header>
+<main class="docs-page seo-page">
+<section class="container docs-hero">
+<div class="docs-breadcrumb"><a href="ru.html">Главная</a><span>/</span><span>MicroPython на Pico</span></div>
+<div class="eyebrow">MICROPYTHON НА PICO</div>
+<h1>MicroPython на Raspberry Pi Pico: <em>прошивка UF2 и первая программа</em></h1>
+<p>MicroPython позволяет программировать Pico на Python без компиляции. Pico Coder помогает пройти весь путь: скачать UF2 для точной модели платы, записать его через BOOTSEL, написать main.py и запустить код на плате.</p>
+<div class="seo-hero-actions"><a class="btn btn-primary" href="https://github.com/RAAMVZ/Pico-Coder/releases/latest" data-download-zip="">Скачать для Windows</a><a class="btn btn-subtle" href="docs-ru.html">Документация ↗</a></div>
+<ul class="seo-hero-facts" aria-label="Коротко о главном"><li>Pico · Pico W · Pico 2 · Pico 2 W</li><li>UF2 через BOOTSEL</li><li>main.py и модули в \lib</li><li>Python + mpremote в комплекте</li></ul>
+</section>
+<div class="container docs-layout">
+<aside class="docs-sidebar">
+<div class="docs-sidebar-title">СОДЕРЖАНИЕ</div>
+<a href="#what">01 · Что такое MicroPython</a>
+<a href="#install">02 · Установка UF2</a>
+<a href="#first">03 · Первая программа</a>
+<a href="#run">04 · Запуск и файлы</a>
+<a href="#limits">05 · Ограничения</a>
+<a href="#errors">06 · Ошибки</a>
+<a href="#faq">07 · Частые вопросы</a>
+<div class="docs-sidebar-title seo-sidebar-title">ДРУГИЕ ТЕМЫ</div>
+<a href="pico-ide.html">Pico IDE на русском</a>
+<a href="arduino-ide-dlya-pico.html">Arduino IDE для Pico</a>
+<a href="pico-uf2.html">Pico UF2 и BOOTSEL</a>
+<a href="trema-ide-pico.html">Trema IDE или Pico Coder</a>
+</aside>
+<div class="docs-body">
+<section class="docs-section" id="what"><div class="docs-step">01 / ОСНОВЫ</div><h2>MicroPython на Pico: что это</h2>
+<p><strong>MicroPython</strong> — реализация Python для микроконтроллеров. На Raspberry Pi Pico и Pico W она работает поверх прошивки: вы подключаете плату по USB, открываете REPL или запускаете скрипт, а код исполняется прямо на микроконтроллере.</p>
+<p>Для Pico, Pico W, Pico 2 и Pico 2 W нужны разные образы MicroPython — выбирайте прошивку строго под свою модель. В Pico Coder режим <strong>MicroPython (beta)</strong> объединяет установку UF2, редактор, проверку синтаксиса, запуск и копирование файлов на плату.</p>
+</section>
+<section class="docs-section" id="install"><div class="docs-step">02 / УСТАНОВКА</div><h2>Как установить MicroPython на Pico</h2>
+<ol>
+<li>Выберите точную модель платы в Pico Coder: Pico, Pico W, Pico 2 или Pico 2 W.</li>
+<li>Откройте <strong>«Компоненты» → «MicroPython (beta)»</strong> и установите <strong>Python</strong> и <strong>mpremote</strong>.</li>
+<li>Скачайте <strong>UF2 для выбранной платы</strong> из раздела MicroPython (beta).</li>
+<li>Подключите плату с зажатой кнопкой <strong>BOOTSEL</strong>. На компьютере появится накопитель <code>RPI-RP2</code> (или совместимый загрузчик RP2350).</li>
+<li>Запишите скачанный UF2 через раздел MicroPython (beta). После перезагрузки обновите список портов и выберите COM-порт платы.</li>
+</ol>
+<div class="docs-note">Если накопитель RPI-RP2 не появляется, проверьте USB-кабель с передачей данных и правильность удержания BOOTSEL при подключении. На платах Pico 2 используется загрузчик RP2350.</div>
+</section>
+<section class="docs-section" id="first"><div class="docs-step">03 / ПЕРВЫЙ ПРОЕКТ</div><h2>Первая программа на MicroPython</h2>
+<p>Создайте проект MicroPython и сохраните файл <code>main.py</code>. Простейший пример мигания встроенным светодиодом:</p>
+<pre class="docs-code"><code>from machine import Pin
+from time import sleep
+
+led = Pin("LED", Pin.OUT)
+
+while True:
+    led.toggle()
+    sleep(1)</code></pre>
+<p>Для Pico W и Pico 2 W встроенный светодиод может управляться иначе, чем на обычном Pico, — используйте примеры и настройки для своей модели. В Pico Coder кнопка <strong>«Проверить»</strong> проверяет синтаксис всех <code>.py</code> файлов проекта, включая <code>\lib</code>.</p>
+</section>
+<section class="docs-section" id="run"><div class="docs-step">04 / ЗАПУСК НА ПЛАТЕ</div><h2>Запуск, копирование и автозапуск</h2>
+<ul>
+<li><strong>«Запустить»</strong> — выполняет скрипт на плате и выводит результат в консоль. Удобно для проверки кода без сохранения на плату.</li>
+<li><strong>«Копировать на плату»</strong> — сохраняет открытый файл на плате. Чтобы программа запускалась сама после перезагрузки, скопируйте её как <code>main.py</code> в корень файловой системы.</li>
+<li><strong>Модули и библиотеки</strong> храните в папке <code>\lib</code> проекта и переносите в <code>\lib</code> на плате. В менеджере библиотек есть вкладка MicroPython (beta): поиск на GitHub, установка в <code>\lib</code> проекта и проверка списка файлов перед копированием.</li>
+<li><strong>Serial и REPL</strong> — выберите COM-порт и работайте с консолью MicroPython. Если порт занят, закройте монитор порта или запущенный скрипт.</li>
+</ul>
+</section>
+<section class="docs-section" id="limits"><div class="docs-step">05 / ЧЕСТНО ОБ ОГРАНИЧЕНИЯХ</div><h2>Что важно знать о beta-режиме</h2>
+<ul>
+<li>Режим MicroPython в Pico Coder помечен как <strong>beta</strong>: проверяйте поведение на своей плате и версии прошивки.</li>
+<li>Файлы <code>.py</code> не компилируются в UF2: они копируются на плату и исполняются установленной прошивкой MicroPython.</li>
+<li>Некоторые библиотеки MicroPython распространяются отдельными файлами; их нужно положить в <code>\lib</code> и скопировать на плату.</li>
+<li>На Pico 2 и Pico 2 W используются другие прошивки и возможности, чем на RP2040; не смешивайте UF2 от разных семейств.</li>
+</ul>
+</section>
+<section class="docs-section" id="errors"><div class="docs-step">06 / ЕСЛИ НЕ РАБОТАЕТ</div><h2>Типичные проблемы</h2>
+<ul>
+<li><strong>Плата не видна как COM-порт.</strong> После прошивки MicroPython дождитесь перезагрузки платы и обновите список портов.</li>
+<li><strong>Скрипт ничего не выводит.</strong> Проверьте, что выбран правильный COM-порт и что вы запускаете нужный файл.</li>
+<li><strong>main.py не запускается после перезагрузки.</strong> Убедитесь, что файл скопирован в корень платы под именем <code>main.py</code>, а не только открыт в редакторе.</li>
+<li><strong>Ошибка импорта модуля.</strong> Скопируйте модуль в <code>\lib</code> на плате и проверьте имя файла.</li>
+</ul>
+</section>
+<section class="docs-section" id="faq"><div class="docs-step">07 / ВОПРОСЫ И ОТВЕТЫ</div><h2>Частые вопросы</h2>
+<details><summary>Чем MicroPython отличается от Arduino C++ на Pico?</summary><p>MicroPython — интерпретируемый Python, который исполняется прошивкой MicroPython прямо на плате; скрипты не компилируются в UF2. Arduino C++ компилируется в UF2 в Pico Coder. Для MicroPython сначала записывается UF2-прошивка MicroPython, затем на плату копируются .py файлы.</p></details>
+<details><summary>Нужны ли Python и mpremote на компьютере?</summary><p>Pico Coder предлагает установить портативные Python и mpremote в разделе «Компоненты» → «MicroPython (beta)». На других системах mpremote можно установить в PATH.</p></details>
+<details><summary>Почему для Pico W и Pico 2 W нужна отдельная прошивка?</summary><p>У этих плат другой чип и/или Wi-Fi-модуль, поэтому образ MicroPython должен соответствовать точной модели. В Pico Coder выбирайте Pico W или Pico 2 W, а не обычный Pico.</p></details>
+<details><summary>Можно ли запускать main.py без копирования на плату?</summary><p>Кнопка «Запустить» выполняет скрипт на плате, но для автоматического старта после перезагрузки файл должен быть сохранён на плате как main.py.</p></details>
+<details><summary>Режим MicroPython стабильный?</summary><p>Он помечен как beta. Базовые сценарии — установка UF2, проверка синтаксиса, запуск и копирование файлов — доступны, но результаты стоит проверять на конкретной плате и прошивке.</p></details>
+</section>
+<section class="docs-section" id="related"><div class="docs-step">ЧИТАЙТЕ ТАКЖЕ</div><h2>Другие материалы по теме</h2><div class="seo-related"><a href="pico-ide.html"><span>PICO IDE</span><strong>Pico IDE на русском</strong></a><a href="pico-uf2.html"><span>PICO UF2</span><strong>Pico UF2 и BOOTSEL</strong></a><a href="arduino-ide-dlya-pico.html"><span>ПЕРЕХОД С ARDUINO IDE</span><strong>Arduino IDE для Pico</strong></a><a href="trema-ide-pico.html"><span>СРАВНЕНИЕ</span><strong>Trema IDE или Pico Coder</strong></a></div></section>
+<section class="seo-cta" id="download-cta"><h2>Попробуйте Pico Coder</h2><p>Pico Coder — бесплатное приложение для Windows x64. Рекомендуем скачивать ZIP-архив с папкой Pico Coder.</p><div class="seo-hero-actions"><a class="btn btn-primary" href="https://github.com/RAAMVZ/Pico-Coder/releases/latest" data-download-zip="">Скачать для Windows</a><a class="btn btn-subtle" href="docs-ru.html">Открыть документацию ↗</a></div></section>
+
+</div>
+</div>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="ru.html"><img alt="Pico Coder" class="footer-brand-logo" height="512" src="assets/picocoder-icon.png" width="512"/></a><div class="footer-copy"><p>Pico Coder — сфокусированная среда разработки для RP2040/RP2350</p><p class="docs-footer-meta">Pico Coder · статьи</p></div><div class="footer-links"><a href="ru.html">Главная</a><a href="docs-ru.html">Документация</a><a href="ru.html#articles">Статьи</a><a href="https://github.com/RAAMVZ/Pico-Coder">GitHub</a><a href="#top">Наверх ↑</a></div></div></footer>
+<span id="site-total-visits" class="site-total-visits" data-counter-locale="ru" aria-label="Всего посещений сайта"></span>
+<script defer src="visit-counter.js?v=abacus1"></script>
+</body></html>
