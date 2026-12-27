@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Pico UF2: как залить прошивку на Raspberry Pi Pico | Pico Coder</title>
+<meta name="description" content="Как собрать и залить UF2 на Raspberry Pi Pico: режим BOOTSEL, накопитель RPI-RP2, сборка Arduino C++ и Rust (beta) в Pico Coder, прошивка готового UF2, ошибки."/>
+<meta content="index,follow,max-image-preview:large" name="robots"/>
+<meta content="#080d16" name="theme-color"/>
+<link href="https://raamvz.github.io/Pico-Coder/pico-uf2.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Pico Coder" property="og:site_name"/>
+<meta content="ru_RU" property="og:locale"/>
+<meta property="og:title" content="Pico UF2: как залить прошивку на Raspberry Pi Pico | Pico Coder"/>
+<meta property="og:description" content="Как собрать и залить UF2 на Raspberry Pi Pico: режим BOOTSEL, накопитель RPI-RP2, сборка Arduino C++ и Rust (beta) в Pico Coder, прошивка готового UF2, ошибки."/>
+<meta property="og:url" content="https://raamvz.github.io/Pico-Coder/pico-uf2.html"/>
+<meta content="https://raamvz.github.io/Pico-Coder/assets/social-preview.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Pico UF2: как залить прошивку на Raspberry Pi Pico | Pico Coder"/>
+<meta name="twitter:description" content="Как собрать и залить UF2 на Raspberry Pi Pico: режим BOOTSEL, накопитель RPI-RP2, сборка Arduino C++ и Rust (beta) в Pico Coder, прошивка готового UF2, ошибки."/>
+<meta name="twitter:image" content="https://raamvz.github.io/Pico-Coder/assets/social-preview.png"/>
+<link rel="icon" href="assets/favicon.png" type="image/x-icon">
+<link rel="apple-touch-icon" href="assets/picocoder-icon.png?v=117-cutout">
+<link href="style.css?v=seo-pages-1" rel="stylesheet"/>
+<script defer src="site-config.js?v=v1.1.5"></script>
+<script defer src="download-zip.js?v=seo-pages-1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://raamvz.github.io/Pico-Coder/ru.html"},{"@type":"ListItem","position":2,"name":"Pico UF2 и BOOTSEL","item":"https://raamvz.github.io/Pico-Coder/pico-uf2.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Pico UF2: как залить прошивку на Raspberry Pi Pico | Pico Coder","description":"Как собрать и залить UF2 на Raspberry Pi Pico: режим BOOTSEL, накопитель RPI-RP2, сборка Arduino C++ и Rust (beta) в Pico Coder, прошивка готового UF2, ошибки.","inLanguage":"ru","mainEntityOfPage":"https://raamvz.github.io/Pico-Coder/pico-uf2.html","datePublished":"2026-12-27","dateModified":"2026-12-27","author":{"@type":"Organization","name":"RAAMVZ","url":"https://github.com/RAAMVZ"},"publisher":{"@type":"Organization","name":"RAAMVZ","url":"https://github.com/RAAMVZ"},"image":"https://raamvz.github.io/Pico-Coder/assets/social-preview.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Чем UF2 отличается от BIN или HEX?","acceptedAnswer":{"@type":"Answer","text":"UF2 — формат, который загрузчик Pico понимает напрямую как USB-накопитель. BIN и HEX — другие форматы образов, они не предназначены для простого копирования на RPI-RP2."}},{"@type":"Question","name":"Можно ли прошить Pico без BOOTSEL?","acceptedAnswer":{"@type":"Answer","text":"Для поддерживаемых плат Pico Coder возможен переход в режим загрузки через COM-порт на скорости 1200 бод. Но самый универсальный способ — зажать BOOTSEL при подключении и записать UF2 на накопитель."}},{"@type":"Question","name":"Подходит ли UF2 от Pico к Pico 2?","acceptedAnswer":{"@type":"Answer","text":"Нет. Pico использует RP2040, а Pico 2 — RP2350. UF2 собирается под конкретное семейство и плату; для другой модели пересоберите проект в Pico Coder."}},{"@type":"Question","name":"Можно ли прошить готовый UF2 без исходников?","acceptedAnswer":{"@type":"Answer","text":"Да. В Pico Coder есть раздел «Прошивка .uf2»: выберите файл, проверьте данные и подключите совместимую плату в режиме BOOTSEL."}}]}</script>
+</head>
+<body id="top">
+<div aria-hidden="true" class="ambient ambient-a"></div><div aria-hidden="true" class="ambient ambient-b"></div>
+<header class="site-header docs-header"><div class="container header-inner">
+<a aria-label="ESP32 Coder" class="brand-partner" href="https://raamvz.github.io/ESP32-Coder/"><img alt="ESP32 Coder" decoding="async" height="538" src="assets/esp32coder-logo.png" width="1881"/></a><a aria-label="Pico Coder" aria-current="page" class="brand is-current" href="ru.html"><img alt="Pico Coder" class="brand-logo-full" height="538" src="assets/picocoder-logo-black.png" width="1881"/></a><a aria-label="AVR Coder" class="brand-partner" href="https://raamvz.github.io/AVR-Coder/"><img alt="AVR Coder" decoding="async" height="538" src="assets/avrcoder-logo-black.png" width="1641"/></a>
+<nav aria-label="Навигация" class="main-nav docs-top-nav"><a href="ru.html">Главная</a><a href="docs-ru.html">Документация</a><a href="ru.html#articles">Статьи</a></nav>
+<a class="nav-download" href="https://github.com/RAAMVZ/Pico-Coder/releases/latest" data-download-zip="">Скачать ↗</a>
+</div></header>
+<main class="docs-page seo-page">
+<section class="container docs-hero">
+<div class="docs-breadcrumb"><a href="ru.html">Главная</a><span>/</span><span>Pico UF2 и BOOTSEL</span></div>
+<div class="eyebrow">PICO UF2</div>
+<h1>Pico UF2: <em>как залить прошивку на Raspberry Pi Pico</em></h1>
+<p>UF2 — стандартный формат прошивки для RP2040 и RP2350. Чтобы записать его на Pico, плата переводится в режим BOOTSEL и определяется как USB-накопитель. Pico Coder собирает UF2 из Arduino C++ и Rust-проектов и умеет прошивать готовые файлы.</p>
+<div class="seo-hero-actions"><a class="btn btn-primary" href="https://github.com/RAAMVZ/Pico-Coder/releases/latest" data-download-zip="">Скачать для Windows</a><a class="btn btn-subtle" href="docs-ru.html">Документация ↗</a></div>
+<ul class="seo-hero-facts" aria-label="Коротко о главном"><li>UF2 для RP2040 и RP2350</li><li>BOOTSEL → RPI-RP2</li><li>Сборка UF2 в Pico Coder</li><li>Прошивка готового .uf2</li></ul>
+</section>
+<div class="container docs-layout">
+<aside class="docs-sidebar">
+<div class="docs-sidebar-title">СОДЕРЖАНИЕ</div>
+<a href="#what">01 · Что такое UF2</a>
+<a href="#bootsel">02 · Режим BOOTSEL</a>
+<a href="#build">03 · Сборка UF2</a>
+<a href="#ready">04 · Готовый UF2</a>
+<a href="#errors">05 · Ошибки</a>
+<a href="#faq">06 · Частые вопросы</a>
+<div class="docs-sidebar-title seo-sidebar-title">ДРУГИЕ ТЕМЫ</div>
+<a href="pico-ide.html">Pico IDE на русском</a>
+<a href="arduino-ide-dlya-pico.html">Arduino IDE для Pico</a>
+<a href="micropython-pico.html">MicroPython на Pico</a>
+<a href="trema-ide-pico.html">Trema IDE или Pico Coder</a>
+</aside>
+<div class="docs-body">
+<section class="docs-section" id="what"><div class="docs-step">01 / ОСНОВЫ</div><h2>Что такое UF2 и BOOTSEL</h2>
+<p><strong>UF2 (USB Flashing Format)</strong> — формат файла прошивки, который понимает загрузчик Raspberry Pi Pico. Файл содержит не только код, но и служебные блоки, по которым загрузчик собирает прошивку во flash-память.</p>
+<p><strong>BOOTSEL</strong> — кнопка на плате. Если зажать её при подключении Pico по USB, плата запускает встроенный загрузчик и появляется на компьютере как накопитель <code>RPI-RP2</code> (для Pico 2 — совместимый загрузчик RP2350). Копирование UF2 на этот накопитель и есть прошивка.</p>
+</section>
+<section class="docs-section" id="bootsel"><div class="docs-step">02 / BOOTSEL</div><h2>Как перевести Pico в режим загрузки</h2>
+<ol>
+<li>Отключите плату от USB.</li>
+<li>Зажмите и удерживайте кнопку <strong>BOOTSEL</strong>.</li>
+<li>Подключите плату USB-кабелем с передачей данных, не отпуская кнопку.</li>
+<li>Отпустите BOOTSEL, когда в проводнике появится накопитель <code>RPI-RP2</code>.</li>
+<li>В Pico Coder выберите плату и нажмите «Загрузить» либо используйте «Прошивка .uf2» для готового файла.</li>
+</ol>
+<div class="docs-note">Если накопитель не появляется, попробуйте другой USB-кабель (не только для зарядки), другой порт компьютера и ещё раз удерживайте BOOTSEL в момент подключения. На некоторых платах загрузчик определяется как накопитель с другим именем.</div>
+</section>
+<section class="docs-section" id="build"><div class="docs-step">03 / СБОРКА</div><h2>Как собрать UF2 в Pico Coder</h2>
+<p><strong>Arduino C++:</strong> выберите плату, установите Arduino-Pico Core и инструменты, затем нажмите «Проверить» или «Собрать». Сборщик Pico Coder компилирует C++ и создаёт UF2. Для загрузки нажмите «Загрузить» при подключённой в режиме BOOTSEL плате.</p>
+<p><strong>Rust (beta):</strong> установите rustup, Rust stable, целевые платформы RP2040/RP2350 и <code>picotool</code> из Arduino-Pico Core. После сборки Cargo Pico Coder преобразует ELF в UF2 через <code>picotool</code> и записывает файл на плату через BOOTSEL.</p>
+<p><strong>MicroPython:</strong> это не сборка UF2 из вашего кода. Сначала вы записываете готовый UF2-образ MicroPython для своей платы, а затем копируете на неё <code>main.py</code> и модули. Подробнее — в статье <a href="micropython-pico.html">MicroPython на Raspberry Pi Pico</a>.</p>
+</section>
+<section class="docs-section" id="ready"><div class="docs-step">04 / ГОТОВАЯ ПРОШИВКА</div><h2>Как прошить готовый UF2 без исходников</h2>
+<ol>
+<li>Подключите одну совместимую плату в режиме BOOTSEL.</li>
+<li>В Pico Coder откройте раздел <strong>«Прошивка .uf2»</strong>.</li>
+<li>Выберите файл и проверьте данные в окне подтверждения.</li>
+<li>Запустите запись и дождитесь окончания. Плата перезагрузится и запустит прошивку.</li>
+</ol>
+<p>Готовый UF2 должен быть собран под тот же чип: RP2040 или RP2350. Прошивка от ESP32 или от платы другого семейства не подойдёт.</p>
+</section>
+<section class="docs-section" id="errors"><div class="docs-step">05 / ЕСЛИ НЕ РАБОТАЕТ</div><h2>Типичные ошибки при прошивке UF2</h2>
+<ul>
+<li><strong>Накопитель RPI-RP2 не появляется.</strong> Проверьте кабель, порт и удержание BOOTSEL; на Pico 2 убедитесь, что используется совместимый загрузчик RP2350.</li>
+<li><strong>UF2 скопирован, но плата не работает.</strong> Проверьте, что плата выбрана правильно при сборке и что прошивка собрана под RP2040/RP2350.</li>
+<li><strong>Не виден COM-порт после прошивки.</strong> Для Arduino C++ и Rust после загрузки может пройти несколько секунд; обновите список портов. Для MicroPython проверьте, что записан образ именно MicroPython.</li>
+<li><strong>Плата зависла после неудачной прошивки.</strong> Снова зажмите BOOTSEL при подключении и прошейте рабочий UF2 — загрузчик Pico обычно остаётся доступным.</li>
+</ul>
+</section>
+<section class="docs-section" id="faq"><div class="docs-step">06 / ВОПРОСЫ И ОТВЕТЫ</div><h2>Частые вопросы</h2>
+<details><summary>Чем UF2 отличается от BIN или HEX?</summary><p>UF2 — формат, который загрузчик Pico понимает напрямую как USB-накопитель. BIN и HEX — другие форматы образов, они не предназначены для простого копирования на RPI-RP2.</p></details>
+<details><summary>Можно ли прошить Pico без BOOTSEL?</summary><p>Для поддерживаемых плат Pico Coder возможен переход в режим загрузки через COM-порт на скорости 1200 бод. Но самый универсальный способ — зажать BOOTSEL при подключении и записать UF2 на накопитель.</p></details>
+<details><summary>Подходит ли UF2 от Pico к Pico 2?</summary><p>Нет. Pico использует RP2040, а Pico 2 — RP2350. UF2 собирается под конкретное семейство и плату; для другой модели пересоберите проект в Pico Coder.</p></details>
+<details><summary>Можно ли прошить готовый UF2 без исходников?</summary><p>Да. В Pico Coder есть раздел «Прошивка .uf2»: выберите файл, проверьте данные и подключите совместимую плату в режиме BOOTSEL.</p></details>
+</section>
+<section class="docs-section" id="related"><div class="docs-step">ЧИТАЙТЕ ТАКЖЕ</div><h2>Другие материалы по теме</h2><div class="seo-related"><a href="pico-ide.html"><span>PICO IDE</span><strong>Pico IDE на русском</strong></a><a href="arduino-ide-dlya-pico.html"><span>ПЕРЕХОД С ARDUINO IDE</span><strong>Arduino IDE для Pico</strong></a><a href="micropython-pico.html"><span>MICROPYTHON НА PICO</span><strong>MicroPython на Pico</strong></a><a href="trema-ide-pico.html"><span>СРАВНЕНИЕ</span><strong>Trema IDE или Pico Coder</strong></a></div></section>
+<section class="seo-cta" id="download-cta"><h2>Попробуйте Pico Coder</h2><p>Pico Coder — бесплатное приложение для Windows x64. Рекомендуем скачивать ZIP-архив с папкой Pico Coder.</p><div class="seo-hero-actions"><a class="btn btn-primary" href="https://github.com/RAAMVZ/Pico-Coder/releases/latest" data-download-zip="">Скачать для Windows</a><a class="btn btn-subtle" href="docs-ru.html">Открыть документацию ↗</a></div></section>
+
+</div>
+</div>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="ru.html"><img alt="Pico Coder" class="footer-brand-logo" height="512" src="assets/picocoder-icon.png" width="512"/></a><div class="footer-copy"><p>Pico Coder — сфокусированная среда разработки для RP2040/RP2350</p><p class="docs-footer-meta">Pico Coder · статьи</p></div><div class="footer-links"><a href="ru.html">Главная</a><a href="docs-ru.html">Документация</a><a href="ru.html#articles">Статьи</a><a href="https://github.com/RAAMVZ/Pico-Coder">GitHub</a><a href="#top">Наверх ↑</a></div></div></footer>
+<span id="site-total-visits" class="site-total-visits" data-counter-locale="ru" aria-label="Всего посещений сайта"></span>
+<script defer src="visit-counter.js?v=abacus1"></script>
+</body></html>
