@@ -69,4 +69,24 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://raamvz.github.io/Pico-Coder/sigstore-ru.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://raamvz.github.io/Pico-Coder/sigstore-en.html" />
   </url>
+  <url>
+    <loc>https://raamvz.github.io/Pico-Coder/pico-ide.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://raamvz.github.io/Pico-Coder/arduino-ide-dlya-pico.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://raamvz.github.io/Pico-Coder/micropython-pico.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://raamvz.github.io/Pico-Coder/pico-uf2.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://raamvz.github.io/Pico-Coder/trema-ide-pico.html</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
 </urlset>
