@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Trema IDE или Pico Coder: что выбрать для Raspberry Pi Pico</title>
+<meta name="description" content="Сравнение Trema IDE и Pico Coder для Raspberry Pi Pico, Pico W и Pico 2: платы, Arduino C++, MicroPython, Rust, UF2, BOOTSEL, ОС и лицензии."/>
+<meta content="index,follow,max-image-preview:large" name="robots"/>
+<meta content="#080d16" name="theme-color"/>
+<link href="https://raamvz.github.io/Pico-Coder/trema-ide-pico.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Pico Coder" property="og:site_name"/>
+<meta content="ru_RU" property="og:locale"/>
+<meta property="og:title" content="Trema IDE или Pico Coder: что выбрать для Raspberry Pi Pico"/>
+<meta property="og:description" content="Сравнение Trema IDE и Pico Coder для Raspberry Pi Pico, Pico W и Pico 2: платы, Arduino C++, MicroPython, Rust, UF2, BOOTSEL, ОС и лицензии."/>
+<meta property="og:url" content="https://raamvz.github.io/Pico-Coder/trema-ide-pico.html"/>
+<meta content="https://raamvz.github.io/Pico-Coder/assets/social-preview.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Trema IDE или Pico Coder: что выбрать для Raspberry Pi Pico"/>
+<meta name="twitter:description" content="Сравнение Trema IDE и Pico Coder для Raspberry Pi Pico, Pico W и Pico 2: платы, Arduino C++, MicroPython, Rust, UF2, BOOTSEL, ОС и лицензии."/>
+<meta name="twitter:image" content="https://raamvz.github.io/Pico-Coder/assets/social-preview.png"/>
+<link rel="icon" href="assets/favicon.png" type="image/x-icon">
+<link rel="apple-touch-icon" href="assets/picocoder-icon.png?v=117-cutout">
+<link href="style.css?v=seo-pages-1" rel="stylesheet"/>
+<script defer src="site-config.js?v=v1.1.5"></script>
+<script defer src="download-zip.js?v=seo-pages-1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://raamvz.github.io/Pico-Coder/ru.html"},{"@type":"ListItem","position":2,"name":"Trema IDE или Pico Coder","item":"https://raamvz.github.io/Pico-Coder/trema-ide-pico.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Trema IDE или Pico Coder: что выбрать для Raspberry Pi Pico","description":"Сравнение Trema IDE и Pico Coder для Raspberry Pi Pico, Pico W и Pico 2: платы, Arduino C++, MicroPython, Rust, UF2, BOOTSEL, ОС и лицензии.","inLanguage":"ru","mainEntityOfPage":"https://raamvz.github.io/Pico-Coder/trema-ide-pico.html","datePublished":"2026-12-27","dateModified":"2026-12-27","author":{"@type":"Organization","name":"RAAMVZ","url":"https://github.com/RAAMVZ"},"publisher":{"@type":"Organization","name":"RAAMVZ","url":"https://github.com/RAAMVZ"},"image":"https://raamvz.github.io/Pico-Coder/assets/social-preview.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Trema IDE бесплатна?","acceptedAnswer":{"@type":"Answer","text":"По данным trema.ru, домашний тариф бесплатен для личного некоммерческого использования. Для школ и компаний есть платные лицензии; актуальные условия смотрите на trema.ru/pricing."}},{"@type":"Question","name":"Поддерживает ли Trema IDE Raspberry Pi Pico?","acceptedAnswer":{"@type":"Answer","text":"Да. По данным trema.ru/wiki/boards/board-pico, семейство Pico/RP2040/RP2350 подключается отдельным пакетом весом около 480 МБ; поиск «Pico» находит 156 плат."}},{"@type":"Question","name":"Можно ли перенести проект из Trema IDE в Pico Coder?","acceptedAnswer":{"@type":"Answer","text":"Если проект имеет формат Arduino IDE с папкой и файлом .ino, его можно импортировать в Pico Coder в режиме Arduino C++. Библиотеки при необходимости устанавливаются в \\libs."}},{"@type":"Question","name":"Какая среда включена в реестр российского ПО?","acceptedAnswer":{"@type":"Answer","text":"Trema IDE включена в реестр российского ПО, запись № 36297 от 01.12.2026. Pico Coder в реестре не заявлен."}},{"@type":"Question","name":"Есть ли в Trema IDE MicroPython и Rust?","acceptedAnswer":{"@type":"Answer","text":"По публичной информации trema.ru на 27.12.2026 среда ориентирована на Arduino-совместимые скетчи и C++. Актуальный список языков проверяйте на trema.ru. В Pico Coder есть режимы MicroPython (beta) и Rust (beta)."}}]}</script>
+</head>
+<body id="top">
+<div aria-hidden="true" class="ambient ambient-a"></div><div aria-hidden="true" class="ambient ambient-b"></div>
+<header class="site-header docs-header"><div class="container header-inner">
+<a aria-label="ESP32 Coder" class="brand-partner" href="https://raamvz.github.io/ESP32-Coder/"><img alt="ESP32 Coder" decoding="async" height="538" src="assets/esp32coder-logo.png" width="1881"/></a><a aria-label="Pico Coder" aria-current="page" class="brand is-current" href="ru.html"><img alt="Pico Coder" class="brand-logo-full" height="538" src="assets/picocoder-logo-black.png" width="1881"/></a><a aria-label="AVR Coder" class="brand-partner" href="https://raamvz.github.io/AVR-Coder/"><img alt="AVR Coder" decoding="async" height="538" src="assets/avrcoder-logo-black.png" width="1641"/></a>
+<nav aria-label="Навигация" class="main-nav docs-top-nav"><a href="ru.html">Главная</a><a href="docs-ru.html">Документация</a><a href="ru.html#articles">Статьи</a></nav>
+<a class="nav-download" href="https://github.com/RAAMVZ/Pico-Coder/releases/latest" data-download-zip="">Скачать ↗</a>
+</div></header>
+<main class="docs-page seo-page">
+<section class="container docs-hero">
+<div class="docs-breadcrumb"><a href="ru.html">Главная</a><span>/</span><span>Trema IDE или Pico Coder</span></div>
+<div class="eyebrow">СРАВНЕНИЕ</div>
+<h1>Trema IDE и Pico Coder: <em>что выбрать для Raspberry Pi Pico</em></h1>
+<p>Trema IDE — универсальная русская среда для Arduino-совместимых плат, включая Pico. Pico Coder — бесплатная специализированная IDE для Windows только для RP2040/RP2350. Сравним, что важнее в вашем случае.</p>
+<div class="seo-hero-actions"><a class="btn btn-primary" href="https://github.com/RAAMVZ/Pico-Coder/releases/latest" data-download-zip="">Скачать для Windows</a><a class="btn btn-subtle" href="docs-ru.html">Документация ↗</a></div>
+<ul class="seo-hero-facts" aria-label="Коротко о главном"><li>Данные о Trema — с trema.ru</li><li>Trema: Windows · Linux · Альт</li><li>Pico Coder: Arduino C++ · MicroPython · Rust</li><li>Обе среды работают офлайн</li></ul>
+</section>
+<div class="container docs-layout">
+<aside class="docs-sidebar">
+<div class="docs-sidebar-title">СОДЕРЖАНИЕ</div>
+<a href="#trema">01 · О Trema IDE</a>
+<a href="#coder">02 · О Pico Coder</a>
+<a href="#compare">03 · Таблица</a>
+<a href="#choose-trema">04 · Когда Trema</a>
+<a href="#choose-coder">05 · Когда Coder</a>
+<a href="#both">06 · Совместимость</a>
+<a href="#faq">07 · Частые вопросы</a>
+<div class="docs-sidebar-title seo-sidebar-title">ДРУГИЕ ТЕМЫ</div>
+<a href="pico-ide.html">Pico IDE на русском</a>
+<a href="arduino-ide-dlya-pico.html">Arduino IDE для Pico</a>
+<a href="micropython-pico.html">MicroPython на Pico</a>
+<a href="pico-uf2.html">Pico UF2 и BOOTSEL</a>
+</aside>
+<div class="docs-body">
+<section class="docs-section" id="trema"><div class="docs-step">01 / TREMA IDE</div><h2>Коротко о Trema IDE</h2>
+<p><strong>Trema IDE</strong> — русская среда разработки для микроконтроллерных плат от ООО «АЙРДУИНО». Она совместима с проектами Arduino IDE, работает на Windows, Linux и «Альт Образовании» и включена в реестр российского ПО (№ 36297 от 01.12.2026).</p>
+<p>По данным <a href="https://trema.ru/wiki/boards/board-pico/" rel="nofollow noopener" target="_blank">trema.ru/wiki/boards/board-pico</a> (обновлено 19.11.2026), семейство Raspberry Pi Pico/RP2040/RP2350 подключается одним пакетом весом около 480 МБ: поиск «Pico» находит 156 плат. Пакет приходит с российского зеркала. Среда ориентирована на Arduino-совместимые скетчи и C++; домашний тариф бесплатный, для школ и компаний есть платные лицензии.</p>
+</section>
+<section class="docs-section" id="coder"><div class="docs-step">02 / PICO CODER</div><h2>Коротко о Pico Coder</h2>
+<p><strong>Pico Coder</strong> — бесплатная портативная IDE для Windows x64, созданная только для RP2040/RP2350: Pico, Pico W, Pico 2, Pico 2 W и совместимых плат из каталога Arduino-Pico. В ней три режима: Arduino C++ (основной), MicroPython (beta) и Rust (beta).</p>
+<p>Проекты Arduino IDE и PlatformIO импортируются в режиме Arduino C++. Сборка UF2 и загрузка через BOOTSEL встроены в интерфейс, как и прошивка готового <code>.uf2</code>. Библиотеки доступны из GitHub и зеркала Trema (для Arduino C++). После установки компонентов среда работает офлайн и не требует VPN.</p>
+</section>
+<section class="docs-section" id="compare"><div class="docs-step">03 / СРАВНЕНИЕ</div><h2>Trema IDE и Pico Coder: таблица</h2>
+<div class="seo-table-wrap"><table class="seo-table">
+<thead><tr><th>Критерий</th><th>Trema IDE</th><th>Pico Coder</th></tr></thead>
+<tbody>
+<tr><td>Назначение</td><td>Универсальная среда для Arduino-совместимых плат</td><td>Специализированная IDE только для RP2040/RP2350</td></tr>
+<tr><td>Операционные системы</td><td>Windows, Linux, «Альт Образование»</td><td>Windows x64</td></tr>
+<tr><td>Языки</td><td>Arduino C++ (скетчи .ino и C++)</td><td>Arduino C++, MicroPython (beta), Rust (beta)</td></tr>
+<tr><td>Платы Pico</td><td>Пакет Raspberry Pi Pico/RP2040/RP2350: 156 плат, около 480 МБ (по данным trema.ru)</td><td>Pico, Pico W, Pico 2, Pico 2 W и другие платы из каталога Arduino-Pico</td></tr>
+<tr><td>Импорт Arduino IDE</td><td>Открывает проекты Arduino IDE</td><td>Импорт папки Arduino IDE (Arduino C++), а также PlatformIO</td></tr>
+<tr><td>Прошивка</td><td>Через интерфейс среды</td><td>UF2 через BOOTSEL, «Прошивка .uf2», COM 1200 бод для поддерживаемых плат</td></tr>
+<tr><td>Библиотеки</td><td>Свой каталог и зеркало libraries.trema.ru</td><td>GitHub + зеркало Trema (Arduino C++), MicroPython (beta), Rust-крейты</td></tr>
+<tr><td>Офлайн-работа</td><td>Да, после установки пакетов</td><td>Да, после установки компонентов</td></tr>
+<tr><td>Цена</td><td>Дома бесплатно; школы и компании — платно</td><td>Бесплатно</td></tr>
+<tr><td>Реестр российского ПО</td><td>Есть, № 36297 от 01.12.2026</td><td>Не заявлен</td></tr>
+<tr><td>Школьные функции</td><td>Школьный режим, лицензии, кабинет организации</td><td>Школьного режима нет; среда бесплатна и работает офлайн</td></tr>
+</tbody></table></div>
+<p>Данные о Trema IDE приведены по публичной информации trema.ru на 27.12.2026; актуальные условия проверяйте на сайте правообладателя.</p>
+</section>
+<section class="docs-section" id="choose-trema"><div class="docs-step">04 / ВЫБОР</div><h2>Когда выбрать Trema IDE</h2>
+<ul>
+<li>Нужны Linux или «Альт Образование».</li>
+<li>В работе несколько семейств плат: AVR, ESP32, Pico, MIK32 и другие — удобно держать их в одной среде.</li>
+<li>Важны реестр российского ПО, лицензии по счёту, школьный режим и кабинет организации.</li>
+<li>Нужна официальная поддержка производителя среды.</li>
+</ul>
+</section>
+<section class="docs-section" id="choose-coder"><div class="docs-step">05 / ВЫБОР</div><h2>Когда выбрать Pico Coder</h2>
+<ul>
+<li>Все проекты — на Raspberry Pi Pico и совместимых платах RP2040/RP2350.</li>
+<li>Нужна бесплатная портативная среда для Windows без лицензий и аккаунтов.</li>
+<li>Помимо Arduino C++ интересны MicroPython (beta) и Rust (beta) в одном приложении.</li>
+<li>Нужен импорт проектов PlatformIO и прошивка готового UF2 через BOOTSEL.</li>
+<li>Хочется русскоязычный интерфейс и офлайн-работу без VPN.</li>
+</ul>
+</section>
+<section class="docs-section" id="both"><div class="docs-step">06 / СОВМЕСТИМОСТЬ</div><h2>Можно ли использовать обе среды</h2>
+<p>Да, это независимые программы. Проект в формате Arduino IDE можно открыть в Pico Coder, а исходную папку сохранить без изменений. В русской версии Pico Coder зеркало Trema используется как дополнительный источник библиотек Arduino C++; это не создаёт зависимости от Trema IDE.</p>
+<div class="docs-notice"><strong>Как выбрать</strong>Если нужна бесплатная среда для Pico на Windows — берите Pico Coder. Если нужна универсальная среда с Linux, школами и реестром — смотрите Trema IDE.</div>
+</section>
+<section class="docs-section" id="faq"><div class="docs-step">07 / ВОПРОСЫ И ОТВЕТЫ</div><h2>Частые вопросы</h2>
+<details><summary>Trema IDE бесплатна?</summary><p>По данным trema.ru, домашний тариф бесплатен для личного некоммерческого использования. Для школ и компаний есть платные лицензии; актуальные условия смотрите на trema.ru/pricing.</p></details>
+<details><summary>Поддерживает ли Trema IDE Raspberry Pi Pico?</summary><p>Да. По данным trema.ru/wiki/boards/board-pico, семейство Pico/RP2040/RP2350 подключается отдельным пакетом весом около 480 МБ; поиск «Pico» находит 156 плат.</p></details>
+<details><summary>Можно ли перенести проект из Trema IDE в Pico Coder?</summary><p>Если проект имеет формат Arduino IDE с папкой и файлом .ino, его можно импортировать в Pico Coder в режиме Arduino C++. Библиотеки при необходимости устанавливаются в \libs.</p></details>
+<details><summary>Какая среда включена в реестр российского ПО?</summary><p>Trema IDE включена в реестр российского ПО, запись № 36297 от 01.12.2026. Pico Coder в реестре не заявлен.</p></details>
+<details><summary>Есть ли в Trema IDE MicroPython и Rust?</summary><p>По публичной информации trema.ru на 27.12.2026 среда ориентирована на Arduino-совместимые скетчи и C++. Актуальный список языков проверяйте на trema.ru. В Pico Coder есть режимы MicroPython (beta) и Rust (beta).</p></details>
+</section>
+<section class="docs-section" id="related"><div class="docs-step">ЧИТАЙТЕ ТАКЖЕ</div><h2>Другие материалы по теме</h2><div class="seo-related"><a href="pico-ide.html"><span>PICO IDE</span><strong>Pico IDE на русском</strong></a><a href="arduino-ide-dlya-pico.html"><span>ПЕРЕХОД С ARDUINO IDE</span><strong>Arduino IDE для Pico</strong></a><a href="micropython-pico.html"><span>MICROPYTHON НА PICO</span><strong>MicroPython на Pico</strong></a><a href="pico-uf2.html"><span>PICO UF2</span><strong>Pico UF2 и BOOTSEL</strong></a></div></section>
+<section class="seo-cta" id="download-cta"><h2>Попробуйте Pico Coder</h2><p>Pico Coder — бесплатное приложение для Windows x64. Рекомендуем скачивать ZIP-архив с папкой Pico Coder.</p><div class="seo-hero-actions"><a class="btn btn-primary" href="https://github.com/RAAMVZ/Pico-Coder/releases/latest" data-download-zip="">Скачать для Windows</a><a class="btn btn-subtle" href="docs-ru.html">Открыть документацию ↗</a></div></section>
+<p class="docs-muted seo-disclaimer">Сравнение подготовлено по публичным данным trema.ru (страницы /wiki/boards/board-pico/, /pricing/, главная) на 27.12.2026. Trema IDE — продукт ООО «АЙРДУИНО»; Pico Coder с ним не связан. Raspberry Pi и Pico — товарные знаки Raspberry Pi Ltd. Условия и характеристики продуктов проверяйте на официальных сайтах.</p>
+</div>
+</div>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="ru.html"><img alt="Pico Coder" class="footer-brand-logo" height="512" src="assets/picocoder-icon.png" width="512"/></a><div class="footer-copy"><p>Pico Coder — сфокусированная среда разработки для RP2040/RP2350</p><p class="docs-footer-meta">Pico Coder · статьи</p></div><div class="footer-links"><a href="ru.html">Главная</a><a href="docs-ru.html">Документация</a><a href="ru.html#articles">Статьи</a><a href="https://github.com/RAAMVZ/Pico-Coder">GitHub</a><a href="#top">Наверх ↑</a></div></div></footer>
+<span id="site-total-visits" class="site-total-visits" data-counter-locale="ru" aria-label="Всего посещений сайта"></span>
+<script defer src="visit-counter.js?v=abacus1"></script>
+</body></html>
