@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Pico IDE для Raspberry Pi Pico и Pico 2 на русском | Pico Coder</title>
+<meta name="description" content="Pico Coder — бесплатная IDE для Raspberry Pi Pico, Pico W, Pico 2 и Pico 2 W на Windows: Arduino C++, MicroPython и Rust (beta), сборка UF2, BOOTSEL, монитор порта."/>
+<meta content="index,follow,max-image-preview:large" name="robots"/>
+<meta content="#080d16" name="theme-color"/>
+<link href="https://raamvz.github.io/Pico-Coder/pico-ide.html" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Pico Coder" property="og:site_name"/>
+<meta content="ru_RU" property="og:locale"/>
+<meta property="og:title" content="Pico IDE для Raspberry Pi Pico и Pico 2 на русском | Pico Coder"/>
+<meta property="og:description" content="Pico Coder — бесплатная IDE для Raspberry Pi Pico, Pico W, Pico 2 и Pico 2 W на Windows: Arduino C++, MicroPython и Rust (beta), сборка UF2, BOOTSEL, монитор порта."/>
+<meta property="og:url" content="https://raamvz.github.io/Pico-Coder/pico-ide.html"/>
+<meta content="https://raamvz.github.io/Pico-Coder/assets/social-preview.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Pico IDE для Raspberry Pi Pico и Pico 2 на русском | Pico Coder"/>
+<meta name="twitter:description" content="Pico Coder — бесплатная IDE для Raspberry Pi Pico, Pico W, Pico 2 и Pico 2 W на Windows: Arduino C++, MicroPython и Rust (beta), сборка UF2, BOOTSEL, монитор порта."/>
+<meta name="twitter:image" content="https://raamvz.github.io/Pico-Coder/assets/social-preview.png"/>
+<link rel="icon" href="assets/favicon.png" type="image/x-icon">
+<link rel="apple-touch-icon" href="assets/picocoder-icon.png?v=117-cutout">
+<link href="style.css?v=seo-pages-1" rel="stylesheet"/>
+<script defer src="site-config.js?v=v1.1.5"></script>
+<script defer src="download-zip.js?v=seo-pages-1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://raamvz.github.io/Pico-Coder/ru.html"},{"@type":"ListItem","position":2,"name":"Pico IDE на русском","item":"https://raamvz.github.io/Pico-Coder/pico-ide.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Pico IDE для Raspberry Pi Pico и Pico 2 на русском | Pico Coder","description":"Pico Coder — бесплатная IDE для Raspberry Pi Pico, Pico W, Pico 2 и Pico 2 W на Windows: Arduino C++, MicroPython и Rust (beta), сборка UF2, BOOTSEL, монитор порта.","inLanguage":"ru","mainEntityOfPage":"https://raamvz.github.io/Pico-Coder/pico-ide.html","datePublished":"2026-12-27","dateModified":"2026-12-27","author":{"@type":"Organization","name":"RAAMVZ","url":"https://github.com/RAAMVZ"},"publisher":{"@type":"Organization","name":"RAAMVZ","url":"https://github.com/RAAMVZ"},"image":"https://raamvz.github.io/Pico-Coder/assets/social-preview.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Pico Coder — бесплатная программа?","acceptedAnswer":{"@type":"Answer","text":"Да. Pico Coder распространяется бесплатно через GitHub Releases, без регистрации и лицензионных ключей."}},{"@type":"Question","name":"Какие платы поддерживает Pico Coder?","acceptedAnswer":{"@type":"Answer","text":"Raspberry Pi Pico, Pico W, Pico 2, Pico 2 W, а также совместимые платы на RP2040 и RP2350 из каталога Arduino-Pico. Доступность конкретной платы зависит от установленного Arduino-Pico Core и компонентов."}},{"@type":"Question","name":"Можно ли программировать Pico на MicroPython?","acceptedAnswer":{"@type":"Answer","text":"Да, в Pico Coder есть режим MicroPython (beta): установка UF2 через BOOTSEL, проверка синтаксиса, запуск main.py и копирование файлов на плату. Режим помечен как beta."}},{"@type":"Question","name":"Есть ли поддержка Rust?","acceptedAnswer":{"@type":"Answer","text":"Да, режим Rust (beta) поддерживает Cargo-проекты для RP2040 и RP2350: сборка, преобразование ELF в UF2 через picotool и загрузка через BOOTSEL."}},{"@type":"Question","name":"Нужна ли Arduino IDE для работы с Pico Coder?","acceptedAnswer":{"@type":"Answer","text":"Нет. Pico Coder — самостоятельное приложение. При необходимости можно импортировать проект Arduino IDE или PlatformIO в режиме Arduino C++."}},{"@type":"Question","name":"Чем Pico Coder отличается от Trema IDE?","acceptedAnswer":{"@type":"Answer","text":"Trema IDE — универсальная среда для Arduino-совместимых плат, включая Pico. Pico Coder — бесплатная специализированная IDE только для RP2040/RP2350 с режимами Arduino C++, MicroPython и Rust. Подробное сравнение — на странице «Trema IDE и Pico Coder»."}}]}</script>
+</head>
+<body id="top">
+<div aria-hidden="true" class="ambient ambient-a"></div><div aria-hidden="true" class="ambient ambient-b"></div>
+<header class="site-header docs-header"><div class="container header-inner">
+<a aria-label="ESP32 Coder" class="brand-partner" href="https://raamvz.github.io/ESP32-Coder/"><img alt="ESP32 Coder" decoding="async" height="538" src="assets/esp32coder-logo.png" width="1881"/></a><a aria-label="Pico Coder" aria-current="page" class="brand is-current" href="ru.html"><img alt="Pico Coder" class="brand-logo-full" height="538" src="assets/picocoder-logo-black.png" width="1881"/></a><a aria-label="AVR Coder" class="brand-partner" href="https://raamvz.github.io/AVR-Coder/"><img alt="AVR Coder" decoding="async" height="538" src="assets/avrcoder-logo-black.png" width="1641"/></a>
+<nav aria-label="Навигация" class="main-nav docs-top-nav"><a href="ru.html">Главная</a><a href="docs-ru.html">Документация</a><a href="ru.html#articles">Статьи</a></nav>
+<a class="nav-download" href="https://github.com/RAAMVZ/Pico-Coder/releases/latest" data-download-zip="">Скачать ↗</a>
+</div></header>
+<main class="docs-page seo-page">
+<section class="container docs-hero">
+<div class="docs-breadcrumb"><a href="ru.html">Главная</a><span>/</span><span>Pico IDE на русском</span></div>
+<div class="eyebrow">PICO IDE</div>
+<h1>Pico IDE на русском <em>для Raspberry Pi Pico и Pico 2</em></h1>
+<p>Pico Coder — специализированная среда разработки для плат на RP2040 и RP2350. Редактор, сборка UF2, загрузка через BOOTSEL, монитор порта и плоттер — в одном приложении для Windows.</p>
+<div class="seo-hero-actions"><a class="btn btn-primary" href="https://github.com/RAAMVZ/Pico-Coder/releases/latest" data-download-zip="">Скачать для Windows</a><a class="btn btn-subtle" href="docs-ru.html">Документация ↗</a></div>
+<ul class="seo-hero-facts" aria-label="Коротко о главном"><li>Pico · Pico W · Pico 2 · Pico 2 W</li><li>Arduino C++ · MicroPython (beta) · Rust (beta)</li><li>Сборка UF2 и загрузка через BOOTSEL</li><li>Windows x64 · портативный ZIP</li></ul>
+</section>
+<div class="container docs-layout">
+<aside class="docs-sidebar">
+<div class="docs-sidebar-title">СОДЕРЖАНИЕ</div>
+<a href="#what">01 · Что это</a>
+<a href="#boards">02 · Платы</a>
+<a href="#features">03 · Возможности</a>
+<a href="#start">04 · Быстрый старт</a>
+<a href="#modes">05 · Три режима</a>
+<a href="#limits">06 · Ограничения</a>
+<a href="#faq">07 · Частые вопросы</a>
+<div class="docs-sidebar-title seo-sidebar-title">ДРУГИЕ ТЕМЫ</div>
+<a href="arduino-ide-dlya-pico.html">Arduino IDE для Pico</a>
+<a href="micropython-pico.html">MicroPython на Pico</a>
+<a href="pico-uf2.html">Pico UF2 и BOOTSEL</a>
+<a href="trema-ide-pico.html">Trema IDE или Pico Coder</a>
+</aside>
+<div class="docs-body">
+<section class="docs-section" id="what"><div class="docs-step">01 / ОБЗОР</div><h2>Что такое Pico Coder</h2>
+<p><strong>Pico Coder</strong> — бесплатная портативная IDE для Windows x64, созданная для разработки под Raspberry Pi Pico и совместимые платы на RP2040 и RP2350. Она не требует Arduino IDE, PlatformIO или VS Code: редактор, сборщик, прошивальщик и монитор порта уже входят в один дистрибутив.</p>
+<p>В Pico Coder три режима: <strong>Arduino C++</strong> (основной), <strong>MicroPython (beta)</strong> и <strong>Rust (beta)</strong>. Проекты Arduino IDE и PlatformIO импортируются в режиме Arduino C++.</p>
+<div class="docs-notice"><strong>Офлайн и без VPN</strong>После установки компонентов Arduino-Pico Core, инструментов и нужных библиотек Pico Coder собирает проекты локально. Интернет требуется для первичной загрузки компонентов и обновлений.</div>
+</section>
+<section class="docs-section" id="boards"><div class="docs-step">02 / ПЛАТЫ</div><h2>Какие платы поддерживаются</h2>
+<p>В основе Pico Coder — <strong>Arduino-Pico Core</strong>. Среда поддерживает оригинальные платы Raspberry Pi и совместимые модели из каталога Arduino-Pico.</p>
+<div class="seo-cards">
+<article class="seo-card"><h3>Raspberry Pi Pico</h3><p>Базовая плата на RP2040. Подходит для учебных и домашних проектов, датчиков, управления светом и моторами.</p></article>
+<article class="seo-card"><h3>Raspberry Pi Pico W</h3><p>Версия на RP2040 с Wi-Fi. Удобна для IoT-проектов, веб-серверов и обмена данными по сети.</p></article>
+<article class="seo-card"><h3>Raspberry Pi Pico 2</h3><p>Плата на RP2350 с более мощным ядром и расширенной памятью. Требует сборки строго под семейство RP2350.</p></article>
+<article class="seo-card"><h3>Raspberry Pi Pico 2 W</h3><p>RP2350 с Wi-Fi. В Pico Coder выбирается точная модель, чтобы прошивка и настройки соответствовали плате.</p></article>
+<article class="seo-card"><h3>Совместимые платы</h3><p>Другие платы на RP2040/RP2350 добавляются из каталога Arduino-Pico: поиск работает по названию, чипу и ID.</p></article>
+<article class="seo-card"><h3>Важно о совместимости</h3><p>UF2 для RP2040 и RP2350 не взаимозаменяемы. Всегда выбирайте плату в Pico Coder до сборки и прошивки.</p></article>
+</div>
+</section>
+<section class="docs-section" id="features"><div class="docs-step">03 / ВОЗМОЖНОСТИ</div><h2>Что умеет Pico Coder</h2>
+<ul>
+<li><strong>Редактор:</strong> подсветка синтаксиса, автодополнение, поиск, карта кода, работа с многофайловыми проектами.</li>
+<li><strong>Сборка:</strong> собственный Pico Build Engine на основе Arduino-Pico, параллельная компиляция и кэш объектов; Arduino CLI не используется.</li>
+<li><strong>Прошивка:</strong> загрузка UF2 через накопитель BOOTSEL (RPI-RP2 или совместимый загрузчик RP2350), а для поддерживаемых плат — переход через COM-порт на 1200 бод.</li>
+<li><strong>Готовая прошивка:</strong> «Прошивка .uf2» позволяет выбрать готовый файл и записать его на плату без исходников.</li>
+<li><strong>Библиотеки:</strong> менеджер библиотек Arduino C++ (GitHub и зеркало Trema), вкладка MicroPython (beta) и вкладка Rust (beta) с крейтами из <code>Cargo.toml</code>.</li>
+<li><strong>Отладка:</strong> монитор порта и плоттер для графиков датчиков; готовый пример <code>Pico_Smart_Monitor</code> копируется в папку <code>Projects</code> при первом запуске.</li>
+</ul>
+</section>
+<section class="docs-section" id="start"><div class="docs-step">04 / СТАРТ</div><h2>Как начать работать с Raspberry Pi Pico</h2>
+<ol>
+<li><strong>Скачайте ZIP-архив</strong> с <a href="https://github.com/RAAMVZ/Pico-Coder/releases/latest" data-download-zip="">последним релизом Pico Coder</a> и распакуйте папку <code>Pico Coder</code> целиком, например в <code>C:\Dev\Pico Coder</code>.</li>
+<li><strong>Запустите приложение</strong> и выберите точную модель платы: Pico, Pico W, Pico 2 или Pico 2 W.</li>
+<li><strong>Установите компоненты.</strong> Откройте «Компоненты» и установите Arduino-Pico Core и необходимые инструменты для выбранного языка.</li>
+<li><strong>Подключите плату в режиме BOOTSEL:</strong> зажмите кнопку BOOTSEL при подключении по USB. На компьютере появится накопитель <code>RPI-RP2</code> (или совместимый загрузчик RP2350).</li>
+<li><strong>Соберите и загрузите проект.</strong> Нажмите «Проверить» или «Собрать», затем «Загрузить». Для готового файла используйте «Прошивка .uf2».</li>
+</ol>
+<p>Подробные шаги по Arduino C++, MicroPython и Rust — в <a href="docs-ru.html">документации Pico Coder</a>.</p>
+</section>
+<section class="docs-section" id="modes"><div class="docs-step">05 / РЕЖИМЫ</div><h2>Arduino C++, MicroPython и Rust</h2>
+<ul>
+<li><strong>Arduino C++</strong> — основной режим. Проекты Coder и импорт Arduino IDE/PlatformIO, библиотеки, сборка UF2, загрузка через BOOTSEL. Для готового файла поддерживается «Прошивка .uf2».</li>
+<li><strong>MicroPython (beta)</strong> — установка MicroPython UF2 через BOOTSEL, <code>main.py</code>, проверка синтаксиса, запуск, копирование файлов на плату. Подробнее: <a href="micropython-pico.html">MicroPython на Raspberry Pi Pico</a>.</li>
+<li><strong>Rust (beta)</strong> — Cargo-проекты для RP2040/RP2350. Нужны rustup, Rust stable, целевые платформы и <code>picotool</code> из Arduino-Pico Core; ELF преобразуется в UF2 и записывается через BOOTSEL.</li>
+</ul>
+<div class="docs-note">Режимы MicroPython и Rust находятся в статусе beta: проверяйте сборку и работу прошивки на своей плате. Импорт Arduino IDE и PlatformIO доступен только для Arduino C++.</div>
+</section>
+<section class="docs-section" id="limits"><div class="docs-step">06 / ЧЕСТНО ОБ ОГРАНИЧЕНИЯХ</div><h2>Что важно знать заранее</h2>
+<ul>
+<li><strong>Только Windows.</strong> Приложение поставляется для Windows x64; версии для Linux и macOS не заявлены.</li>
+<li><strong>Только RP2040/RP2350.</strong> Для ESP32 есть <a href="https://raamvz.github.io/ESP32-Coder/ru.html">ESP32 Coder</a>, для Arduino AVR — <a href="https://raamvz.github.io/AVR-Coder/ru.html">AVR Coder</a>.</li>
+<li><strong>Проект не связан с Raspberry Pi Ltd.</strong> Pico Coder — независимая программа сообщества RAAMVZ; Raspberry Pi и Pico — товарные знаки Raspberry Pi Ltd.</li>
+<li><strong>Программа не включена в реестр российского ПО.</strong> Это бесплатный проект на GitHub; если для закупки нужен реестр — смотрите <a href="trema-ide-pico.html">Trema IDE</a>.</li>
+<li><strong>Загрузка LittleFS в Pico Coder экспериментальная</strong> и требует mklittlefs и picotool; для обычной работы используйте UF2.</li>
+</ul>
+</section>
+<section class="docs-section" id="faq"><div class="docs-step">07 / ВОПРОСЫ И ОТВЕТЫ</div><h2>Частые вопросы</h2>
+<details><summary>Pico Coder — бесплатная программа?</summary><p>Да. Pico Coder распространяется бесплатно через GitHub Releases, без регистрации и лицензионных ключей.</p></details>
+<details><summary>Какие платы поддерживает Pico Coder?</summary><p>Raspberry Pi Pico, Pico W, Pico 2, Pico 2 W, а также совместимые платы на RP2040 и RP2350 из каталога Arduino-Pico. Доступность конкретной платы зависит от установленного Arduino-Pico Core и компонентов.</p></details>
+<details><summary>Можно ли программировать Pico на MicroPython?</summary><p>Да, в Pico Coder есть режим MicroPython (beta): установка UF2 через BOOTSEL, проверка синтаксиса, запуск main.py и копирование файлов на плату. Режим помечен как beta.</p></details>
+<details><summary>Есть ли поддержка Rust?</summary><p>Да, режим Rust (beta) поддерживает Cargo-проекты для RP2040 и RP2350: сборка, преобразование ELF в UF2 через picotool и загрузка через BOOTSEL.</p></details>
+<details><summary>Нужна ли Arduino IDE для работы с Pico Coder?</summary><p>Нет. Pico Coder — самостоятельное приложение. При необходимости можно импортировать проект Arduino IDE или PlatformIO в режиме Arduino C++.</p></details>
+<details><summary>Чем Pico Coder отличается от Trema IDE?</summary><p>Trema IDE — универсальная среда для Arduino-совместимых плат, включая Pico. Pico Coder — бесплатная специализированная IDE только для RP2040/RP2350 с режимами Arduino C++, MicroPython и Rust. Подробное сравнение — на странице «Trema IDE и Pico Coder».</p></details>
+</section>
+<section class="docs-section" id="related"><div class="docs-step">ЧИТАЙТЕ ТАКЖЕ</div><h2>Другие материалы по теме</h2><div class="seo-related"><a href="arduino-ide-dlya-pico.html"><span>ПЕРЕХОД С ARDUINO IDE</span><strong>Arduino IDE для Pico</strong></a><a href="micropython-pico.html"><span>MICROPYTHON НА PICO</span><strong>MicroPython на Pico</strong></a><a href="pico-uf2.html"><span>PICO UF2</span><strong>Pico UF2 и BOOTSEL</strong></a><a href="trema-ide-pico.html"><span>СРАВНЕНИЕ</span><strong>Trema IDE или Pico Coder</strong></a></div></section>
+<section class="seo-cta" id="download-cta"><h2>Попробуйте Pico Coder</h2><p>Pico Coder — бесплатное приложение для Windows x64. Рекомендуем скачивать ZIP-архив с папкой Pico Coder.</p><div class="seo-hero-actions"><a class="btn btn-primary" href="https://github.com/RAAMVZ/Pico-Coder/releases/latest" data-download-zip="">Скачать для Windows</a><a class="btn btn-subtle" href="docs-ru.html">Открыть документацию ↗</a></div></section>
+
+</div>
+</div>
+</main>
+<footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="ru.html"><img alt="Pico Coder" class="footer-brand-logo" height="512" src="assets/picocoder-icon.png" width="512"/></a><div class="footer-copy"><p>Pico Coder — сфокусированная среда разработки для RP2040/RP2350</p><p class="docs-footer-meta">Pico Coder · статьи</p></div><div class="footer-links"><a href="ru.html">Главная</a><a href="docs-ru.html">Документация</a><a href="ru.html#articles">Статьи</a><a href="https://github.com/RAAMVZ/Pico-Coder">GitHub</a><a href="#top">Наверх ↑</a></div></div></footer>
+<span id="site-total-visits" class="site-total-visits" data-counter-locale="ru" aria-label="Всего посещений сайта"></span>
+<script defer src="visit-counter.js?v=abacus1"></script>
+</body></html>
