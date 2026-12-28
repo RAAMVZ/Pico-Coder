@@ -26,7 +26,7 @@
     size:'ZIP size',date:'Published',nozip:'No ZIP asset was found in this release — check its GitHub files.'
   };
   const configuredVersion=String(config.publishedVersion||'').trim();
-  const fallbackVersion=/^v?\d+\.\d+\.\d+(?:[-+][\w.-]+)?$/.test(configuredVersion)?(configuredVersion.startsWith('v')?configuredVersion:'v'+configuredVersion):'v1.1.5';
+  const fallbackVersion=/^v?\d+\.\d+\.\d+(?:[-+][\w.-]+)?$/.test(configuredVersion)?(configuredVersion.startsWith('v')?configuredVersion:'v'+configuredVersion):'v1.1.6';
   const root=match ? `https://github.com/${match[1]}/${match[2]}` : 'https://github.com/RAAMVZ/Pico-Coder';
   const latestUrl=`${root}/releases/latest`;
   const releasesUrl=`${root}/releases`;
