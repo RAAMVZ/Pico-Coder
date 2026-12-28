@@ -19,7 +19,7 @@ window.ESP32_SITE_CONFIG = window.PICO_SITE_CONFIG;
     const s = String(v || '').trim();
     return /^v?\d+\.\d+\.\d+(?:[-+][\w.-]+)?$/.test(s) ? (s.startsWith('v') ? s : 'v' + s) : '';
   };
-  const fallback = valid(cfg.publishedVersion) || 'v1.1.5';
+  const fallback = valid(cfg.publishedVersion) || 'v1.1.6';
   let memo = '';
   const get = async (url, pick) => {
     const controller = typeof AbortController === 'function' ? new AbortController() : null;
