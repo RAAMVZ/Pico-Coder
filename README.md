@@ -19,7 +19,7 @@ No VS Code or plugins required.
 
 <br />
 
-<img src="docs/assets/interface-light-en-pico.png?v=shots-26-12" width="900" alt="Pico Coder main window in the light theme: project tree, code editor and Pico_Smart_Monitor example" />
+<img src="docs/assets/interface-light-en-pico.png?v=shots-2027-1" width="900" alt="Pico Coder main window in the light theme: project tree, code editor and Pico_Smart_Monitor example" />
 
 </div>
 
@@ -56,8 +56,8 @@ Want to try another sample?
 
 <table>
   <tr>
-    <td align="center"><img src="docs/assets/serial-en-pico.png?v=shots-26-12" alt="Serial Monitor" /><br /><b>Serial Monitor</b></td>
-    <td align="center"><img src="docs/assets/plotter-en-pico.png?v=shots-26-12" alt="Plotter" /><br /><b>Real-time Plotter</b></td>
+    <td align="center"><img src="docs/assets/serial-en-pico.png?v=shots-2027-1" alt="Serial Monitor" /><br /><b>Serial Monitor</b></td>
+    <td align="center"><img src="docs/assets/plotter-en-pico.png?v=shots-2027-1" alt="Plotter" /><br /><b>Real-time Plotter</b></td>
   </tr>
 </table>
 
@@ -73,7 +73,7 @@ Want to try another sample?
 </details>
 
 <details>
-<summary><b>MicroPython</b></summary>
+<summary><b>MicroPython (beta)</b></summary>
 
 - Install Python, mpremote and official MicroPython UF2 firmware for Pico, Pico W, Pico 2 and Pico 2 W
 - Run scripts and copy files to the board; flash UF2 firmware in BOOTSEL mode
