@@ -1,0 +1,17 @@
+{
+    "schema_version":  1,
+    "verified":  true,
+    "release_tag":  "v2027.1.0",
+    "audit_session_utc":  "2026-12-30T18:46:43Z",
+    "audit_session_id":  "fc7ffa439a71401baa636048b140b0a6",
+    "verification_completed_utc":  "2026-12-30T19:02:32Z",
+    "filename":  "picocoder.exe",
+    "sha256":  "c181123b0dab63cdd91520731a0f5fd1d8a58c90a9703383023541646a4ee19b",
+    "zip_filename":  "Pico-Coder-2027.1.0.zip",
+    "zip_sha256":  "c16e6dcc0fb5b2954dfee26f2e1eaf6e87ab4ac598e7002ecfbf352e09a3c04b",
+    "workflow":  "RAAMVZ/Pico-Coder/.github/workflows/pico-coder-release-attestation.yml",
+    "workflow_run_url":  "https://github.com/RAAMVZ/Pico-Coder/actions/runs/52818887280",
+    "bundle_url":  "https://github.com/RAAMVZ/Pico-Coder/releases/download/v2027.1.0/Pico-Coder-v2027.1.0.sigstore.json",
+    "github_release":  "https://github.com/RAAMVZ/Pico-Coder/releases/tag/v2027.1.0",
+    "scope":  "Released EXE and ZIP file digests; not a GitHub source build or malware-free certification."
+}
